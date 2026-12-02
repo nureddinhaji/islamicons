@@ -408,10 +408,6 @@ msgid "الوصف"
 msgstr "Description"
 
 #: src/routes/Guide.svelte
-msgid "الخصائص نفسها في الحزمتين، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء جديد."
-msgstr "The props are the same in both packages, with the names familiar from icon libraries, so there is nothing new to learn."
-
-#: src/routes/Guide.svelte
 msgid "<0>الحجم:</0> غيّر <1/> و<2/>، أو اضبطهما من CSS فيغلبان الخاصيتين."
 msgstr "<0>Size:</0> change <1/> and <2/>, or set them from CSS, which overrides the attributes."
 
@@ -422,10 +418,6 @@ msgstr "<0>Colour:</0> set <1/> on the icon itself, or on any element that conta
 #: src/routes/Guide.svelte
 msgid "لا تضبط <0/> على الأيقونة من CSS: الأيقونات خطوط، وملء العنصر يملأ أشكالها فتصير كتلاً."
 msgstr "Do not set <0/> on the icon from CSS: the icons are strokes, and filling the element fills their shapes, so they become blobs."
-
-#: src/routes/Guide.svelte
-msgid "لا تغيّر سُمك الخط بـ<0/> من CSS، للسبب المذكور في <1>النسخ والتنزيل</1>. استعمل لوحة التخصيص، أو خاصية <2/> في الحزمتين."
-msgstr "Do not change the stroke with <0/> from CSS, for the reason given in <1>Copy and download</1>. Use the customiser, or the <2/> prop in the two packages."
 
 #: src/routes/Guide.svelte
 msgid "الأيقونة عنصر <0/> عادي، فتنسّقها كما تنسّق أي عنصر:"
@@ -506,10 +498,6 @@ msgstr "If you type more than one word, the icon must match every word, and the 
 #: src/routes/Guide.svelte
 msgid "<0>اسم برمجي</0> بالإنجليزية وبحروف صغيرة تفصلها شَرطة، وهو اسم ملفها: <1/>."
 msgstr "<0>A programmatic name</0> in English, lowercase, with hyphens between words. It is the file name: <1/>."
-
-#: src/routes/Guide.svelte
-msgid "<0>اسم المكوّن</0> في الحزمتين بصيغة PascalCase: <1/>."
-msgstr "<0>A component name</0> in the two packages, in PascalCase: <1/>."
 
 #: src/routes/Guide.svelte
 msgid "<0>عنوان عربي</0> يظهر في الموقع: سجادة صلاة (ملفوفة)."
@@ -707,14 +695,6 @@ msgid "المستودع على GitHub"
 msgstr "GitHub repository"
 
 #: src/routes/Guide.svelte
-msgid "كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact، والتنسيق وإمكانية الوصول، ثم القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة."
-msgstr "Everything you need to put the icons in your project: copying and downloading them, the SVG, Svelte and React packages, styling and accessibility, then the rules every icon is drawn to and how to add a new one."
-
-#: src/routes/Guide.svelte
-msgid "أربع طرق لتضعها في مشروعك"
-msgstr "Four ways into your project"
-
-#: src/routes/Guide.svelte
 msgid "<0/>: ملف لكل أيقونة باسمها البرمجي."
 msgstr "<0/>: one file per icon, named by its id."
 
@@ -739,10 +719,6 @@ msgstr "Every icon is its own component, named after it in PascalCase: <0/> beco
 #: src/routes/Guide.svelte
 msgid "ويمكنك أن تستورد كل أيقونة من ملفها، فلا يقرأ خادم التطوير الحزمة كلها، ويبقى سريعاً حين تكثر الأيقونات في مشروعك:"
 msgstr "You can also import each icon from its own file, so the dev server does not read the whole package and stays fast when a project uses many icons:"
-
-#: src/routes/Guide.svelte
-msgid "ومكوّنا Svelte وReact يفعلان ذلك وحدهما: تُخفى الأيقونة عن قارئ الشاشة افتراضياً، فإن أعطيتها <0/> أو <1/> صارت <2/> يقرؤها قارئ الشاشة."
-msgstr "The Svelte and React components do this on their own: an icon is hidden from screen readers by default, and once you give it an <0/> or a <1/> it becomes <2/>, which screen readers announce."
 
 #: src/routes/Guide.svelte
 msgid "يُبقي سُمك الخط بالبكسل ثابتاً مهما كبرت الأيقونة أو صغرت، بدل أن يتناسب مع حجمها. يحتاج قيمة رقمية لـsize."
@@ -818,10 +794,6 @@ msgid "نسخ أخرى"
 msgstr "Other versions"
 
 #: src/routes/Guide.svelte
-msgid "وتحمل كل أيقونة الفئتين <0/> و<1/>، من الحزم الثلاث ومن النسخ والتنزيل في الموقع، فتنسّق الأيقونات كلها بقاعدة واحدة، أو أيقونة بعينها باسمها:"
-msgstr "Every icon carries the classes <0/> and <1/>, whether it comes from the three packages or is copied or downloaded from the site, so one rule styles them all, or one icon by its name:"
-
-#: src/routes/Guide.svelte
 msgid "ملف json فيه title وtitle_en وtags، وvariant_of في النسخة، بعنوان عربي وعنوان إنجليزي وكلمات بحث غير فارغة وغير مكررة ولا مسافة في طرفيها، وكلمات البحث لا تكرر الاسم ولا العنوان العربي ولا العنوان الإنجليزي ولا بعضها، وعنوان النسخة هو عنوان أصلها مع ما يميزها بين قوسين وعنوان الأصل بلا أقواس في اللغتين، والعناوين لا تتكرر، وfilled وoff آخر كلمة في الاسم، واسم الأيقونة في قائمة تصنيفها في _categories.json مرة واحدة، وكل أيقونة وكل تصنيف يسميه الموقع في src موجود."
 msgstr "A json file with title, title_en and tags, and variant_of on a variant: an Arabic title, an English title, and search tags that are non-empty, not repeated, and have no space at either end. Tags do not repeat the name, the Arabic title, the English title, or each other. A variant's title is its base title plus what sets it apart, in parentheses, and the base title has no parentheses, in both languages. Titles are never repeated. filled and off are the last word of the name. The icon's name appears once in its category list in _categories.json. Every icon and category the site names under src exists."
 
@@ -837,3 +809,39 @@ msgstr "Stable names: an icon's name is removed or changed only in a new major v
 #: src/routes/Guide.svelte
 msgid "مكتبة الأيقونات الإسلامية مجموعة مفتوحة المصدر من {0} للمسجد والصلاة والقرآن والحج ورمضان وغيرها، رُسمت كلها بقواعد واحدة فتبدو كأنها من يد واحدة، وتعمل في أي صفحة ويب أو تطبيق يعرض SVG. {1} منها نسخٌ من أيقونات أخرى بفرق يسير، كلحية أو تعبئة أو اتجاه."
 msgstr "Islamicons is an open-source collection of {0} for the mosque, prayer, the Quran, Hajj, Ramadan and more. Drawn to one standard, they look like the work of one hand, and they work on any web page or app that shows SVG. Of these, {1} are versions of other icons with a small difference, such as a beard, a fill or a direction."
+
+#: src/routes/Guide.svelte
+msgid "مكوّن Vue 3 لكل أيقونة بالخصائص نفسها، يُكتب في القالب كأي مكوّن."
+msgstr "A Vue 3 component for every icon, with the same props, written in the template like any component."
+
+#: src/routes/Guide.svelte
+msgid "كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact وVue، والتنسيق وإمكانية الوصول، ثم القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة."
+msgstr "Everything you need to put the icons in your project: copying and downloading them, the SVG, Svelte, React and Vue packages, styling and accessibility, then the rules every icon is drawn to and how to add a new one."
+
+#: src/routes/Guide.svelte
+msgid "خمس طرق لتضعها في مشروعك"
+msgstr "Five ways into your project"
+
+#: src/routes/Guide.svelte
+msgid "تُكتب الخصائص في القالب بالشرطة أو بدونها، فـ<0/> و<1/> سواء. واربط القيمة الرقمية بنقطتين، <2/>، ليصل رقم لا نص. أما <3/> فيصل إلى عنصر svg نفسه."
+msgstr "In the template, props work with or without hyphens, so <0/> and <1/> are the same. Bind a numeric value with a colon, <2/>, so a number arrives rather than text. And <3/> reaches the svg element itself."
+
+#: src/routes/Guide.svelte
+msgid "الخصائص نفسها في الحزم الثلاث، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء جديد."
+msgstr "The props are the same in the three packages, with the names familiar from icon libraries, so there is nothing new to learn."
+
+#: src/routes/Guide.svelte
+msgid "لا تغيّر سُمك الخط بـ<0/> من CSS، للسبب المذكور في <1>النسخ والتنزيل</1>. استعمل لوحة التخصيص، أو خاصية <2/> في حزم المكوّنات."
+msgstr "Do not change the stroke with <0/> from CSS, for the reason given in <1>Copy and download</1>. Use the customiser, or the <2/> prop in the component packages."
+
+#: src/routes/Guide.svelte
+msgid "وتحمل كل أيقونة الفئتين <0/> و<1/>، من الحزم الأربع ومن النسخ والتنزيل في الموقع، فتنسّق الأيقونات كلها بقاعدة واحدة، أو أيقونة بعينها باسمها:"
+msgstr "Every icon carries the classes <0/> and <1/>, whether it comes from the four packages or is copied or downloaded from the site, so one rule styles them all, or one icon by its name:"
+
+#: src/routes/Guide.svelte
+msgid "ومكوّنات Svelte وReact وVue تفعل ذلك وحدها: تُخفى الأيقونة عن قارئ الشاشة افتراضياً، فإن أعطيتها <0/> أو <1/> صارت <2/> يقرؤها قارئ الشاشة."
+msgstr "The Svelte, React and Vue components do this on their own: an icon is hidden from screen readers by default, and once you give it an <0/> or a <1/> it becomes <2/>, which screen readers announce."
+
+#: src/routes/Guide.svelte
+msgid "<0>اسم المكوّن</0> في حزم المكوّنات بصيغة PascalCase: <1/>."
+msgstr "<0>A component name</0> in the component packages, in PascalCase: <1/>."

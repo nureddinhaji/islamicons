@@ -8,6 +8,7 @@ export const REPO_URL = 'https://github.com/nureddinhaji/islamicons'
 export const SVG_PACKAGE = '@islamicons/svg'
 
 export const PACKAGES = [
-    {id: 'svelte', label: 'Svelte', name: '@islamicons/svelte'},
-    {id: 'react', label: 'React', name: '@islamicons/react'},
+    {id: 'svelte', label: 'Svelte', name: '@islamicons/svelte', file: 'App.svelte'},
+    {id: 'react', label: 'React', name: '@islamicons/react', file: 'Toolbar.jsx'},
+    {id: 'vue', label: 'Vue', name: '@islamicons/vue', file: 'App.vue'},
 ]

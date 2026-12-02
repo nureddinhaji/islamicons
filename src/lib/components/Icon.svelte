@@ -23,6 +23,7 @@ import book from '@tabler/icons/outline/book.svg?raw'
 import github from '@tabler/icons/outline/brand-github.svg?raw'
 import react from '@tabler/icons/outline/brand-react.svg?raw'
 import svelte from '@tabler/icons/outline/brand-svelte.svg?raw'
+import vue from '@tabler/icons/outline/brand-vue.svg?raw'
 import check from '@tabler/icons/outline/check.svg?raw'
 import chevron_down from '@tabler/icons/outline/chevron-down.svg?raw'
 import copy from '@tabler/icons/outline/copy.svg?raw'
@@ -68,6 +69,7 @@ const GLYPHS = Object.fromEntries(
         sun,
         svelte,
         svg: file_svg,
+        vue,
         world,
         x,
     }).map(([id, raw]) => [id, shapes(raw)]),

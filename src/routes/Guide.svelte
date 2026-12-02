@@ -2,8 +2,8 @@
     <header class="flex max-w-3xl flex-col gap-3">
         <h1 class="text-4xl">دليل الاستخدام</h1>
         <p class="text-lg text-muted-foreground">
-            كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact، والتنسيق وإمكانية الوصول، ثم
-            القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة.
+            كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact وVue، والتنسيق وإمكانية
+            الوصول، ثم القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة.
         </p>
     </header>
 
@@ -41,7 +41,7 @@
                         </li>
                     {/each}
                 </ul>
-                <h3 class="text-lg">أربع طرق لتضعها في مشروعك</h3>
+                <h3 class="text-lg">خمس طرق لتضعها في مشروعك</h3>
                 <ul class="flex flex-col gap-2">
                     {#each WAYS as way (way.id)}
                         <li>
@@ -124,18 +124,12 @@
                         تصير <code dir="ltr" class="font-mono">PrayerBeads</code>. ولا يدخل في مشروعك إلا ما تستورده منها.
                     </p>
                     <InstallCommand name={pkg.name} />
-                    <CodeBlock
-                        code={pkg.id === 'svelte' ? svelte_props_example : react_props_example}
-                        caption={pkg.id === 'svelte' ? 'App.svelte' : 'Toolbar.jsx'}
-                    />
+                    <CodeBlock code={PROPS_EXAMPLES[pkg.id]} caption={pkg.file} />
                     <p>
                         ويمكنك أن تستورد كل أيقونة من ملفها، فلا يقرأ خادم التطوير الحزمة كلها، ويبقى سريعاً حين تكثر
                         الأيقونات في مشروعك:
                     </p>
-                    <CodeBlock
-                        code={deep_import_example(pkg.id)}
-                        caption={pkg.id === 'svelte' ? 'App.svelte' : 'Toolbar.jsx'}
-                    />
+                    <CodeBlock code={deep_import_example(pkg.id)} caption={pkg.file} />
                     {#if pkg.id === 'react'}
                         <p>
                             لا تستعمل المكوّنات أي hook، فتعمل في React Server Components دون
@@ -144,13 +138,22 @@
                             <code dir="ltr" class="font-mono">ref</code> فيصل إلى عنصر svg في React 19، ولا يمرّره React 18
                             إلى المكوّن.
                         </p>
+                    {:else if pkg.id === 'vue'}
+                        <p>
+                            تُكتب الخصائص في القالب بالشرطة أو بدونها، فـ<code dir="ltr" class="font-mono"
+                                >:stroke-width</code
+                            >
+                            و<code dir="ltr" class="font-mono">:strokeWidth</code> سواء. واربط القيمة الرقمية بنقطتين،
+                            <code dir="ltr" class="font-mono">:size="32"</code>، ليصل رقم لا نص. أما
+                            <code dir="ltr" class="font-mono">ref</code> فيصل إلى عنصر svg نفسه.
+                        </p>
                     {/if}
                 </section>
             {/each}
 
             <section id="props" class="flex flex-col gap-5">
                 <h2 class="text-2xl">الخصائص</h2>
-                <p>الخصائص نفسها في الحزمتين، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء جديد.</p>
+                <p>الخصائص نفسها في الحزم الثلاث، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء جديد.</p>
                 <div class="overflow-x-auto rounded-xl bg-card">
                     <table class="w-full text-start text-sm">
                         <thead class="text-muted-foreground">
@@ -198,7 +201,7 @@
                 <CodeBlock code={tailwind_styling_example} caption="Tailwind" />
                 <p>
                     وتحمل كل أيقونة الفئتين <code dir="ltr" class="font-mono">islamicon</code>
-                    و<code dir="ltr" class="font-mono">islamicon-&lt;name&gt;</code>، من الحزم الثلاث ومن النسخ والتنزيل
+                    و<code dir="ltr" class="font-mono">islamicon-&lt;name&gt;</code>، من الحزم الأربع ومن النسخ والتنزيل
                     في الموقع، فتنسّق الأيقونات كلها بقاعدة واحدة، أو أيقونة بعينها باسمها:
                 </p>
                 <CodeBlock code={islamicon_class_example} caption="CSS" />
@@ -211,7 +214,7 @@
                     <li>
                         لا تغيّر سُمك الخط بـ<code dir="ltr" class="font-mono">stroke-width</code> من CSS، للسبب المذكور في
                         <a href="#svg" class="text-primary underline underline-offset-4">النسخ والتنزيل</a>. استعمل لوحة
-                        التخصيص، أو خاصية <code dir="ltr" class="font-mono">strokeWidth</code> في الحزمتين.
+                        التخصيص، أو خاصية <code dir="ltr" class="font-mono">strokeWidth</code> في حزم المكوّنات.
                     </li>
                 </ul>
             </section>
@@ -270,7 +273,7 @@
                 </ul>
                 <CodeBlock code={get_a11y_example()} caption="index.html" />
                 <p>
-                    ومكوّنا Svelte وReact يفعلان ذلك وحدهما: تُخفى الأيقونة عن قارئ الشاشة افتراضياً، فإن أعطيتها
+                    ومكوّنات Svelte وReact وVue تفعل ذلك وحدها: تُخفى الأيقونة عن قارئ الشاشة افتراضياً، فإن أعطيتها
                     <code dir="ltr" class="font-mono">aria-label</code> أو
                     <code dir="ltr" class="font-mono">title</code>
                     صارت <code dir="ltr" class="font-mono">role="img"</code> يقرؤها قارئ الشاشة.
@@ -334,7 +337,7 @@
                         <code dir="ltr" class="font-mono">prayer-mat-rolled</code>.
                     </li>
                     <li>
-                        <span class="font-semibold">اسم المكوّن</span> في الحزمتين بصيغة PascalCase:
+                        <span class="font-semibold">اسم المكوّن</span> في حزم المكوّنات بصيغة PascalCase:
                         <code dir="ltr" class="font-mono">PrayerMatRolled</code>.
                     </li>
                     <li><span class="font-semibold">عنوان عربي</span> يظهر في الموقع: سجادة صلاة (ملفوفة).</li>
@@ -455,8 +458,7 @@ import {
     icon_meta_example,
     icon_svg_template,
     islamicon_class_example,
-    react_props_example,
-    svelte_props_example,
+    PROPS_EXAMPLES,
     tailwind_styling_example,
 } from '~/lib/snippets.svelte.js'
 import Icon from '$icon'
@@ -517,6 +519,7 @@ const WAYS = [
         title: 'React',
         text: 'مكوّن لكل أيقونة بالخصائص نفسها، لـReact 18 و19، ويعمل في Server Components أيضاً.',
     },
+    {id: 'vue', title: 'Vue', text: 'مكوّن Vue 3 لكل أيقونة بالخصائص نفسها، يُكتب في القالب كأي مكوّن.'},
 ]
 
 const PROPS = [

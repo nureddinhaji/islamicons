@@ -25,6 +25,26 @@ export function Example() {
     return <${component}${component_props(options)} />
 }`
 
+// Vue templates bind a number with `:` and write props in kebab case, as the Vue style guide does.
+function vue_props({size = 24, stroke_width = DEFAULT_STROKE_WIDTH, color = ''} = {}) {
+    const props = []
+    if (size !== 24) props.push(`:size="${size}"`)
+    if (color) props.push(`color="${color}"`)
+    if (stroke_width !== DEFAULT_STROKE_WIDTH) props.push(`:stroke-width="${stroke_width}"`)
+    return props.length ? ` ${props.join(' ')}` : ''
+}
+
+export const vue_usage = (component, options) =>
+    `<script setup>
+import {${component}} from '${package_name('vue')}'
+</script>
+
+<template>
+    <${component}${vue_props(options)} />
+</template>`
+
+export const USAGE = {svelte: svelte_usage, react: react_usage, vue: vue_usage}
+
 export const PACKAGE_MANAGERS = ['pnpm', 'npm', 'yarn', 'bun']
 const ADD_COMMANDS = {pnpm: 'pnpm add', npm: 'npm install', yarn: 'yarn add', bun: 'bun add'}
 
@@ -32,14 +52,23 @@ export const install_command = (manager, name) => `${ADD_COMMANDS[manager]} ${na
 
 const deep_import = id => `import Mosque from '${package_name(id)}/icons/mosque'`
 
-export const deep_import_example = id =>
-    id === 'svelte'
-        ? `<script>
-    ${deep_import(id)}
+const DEEP_IMPORT_EXAMPLES = {
+    svelte: `<script>
+    ${deep_import('svelte')}
 </script>
 
-<Mosque />`
-        : deep_import(id)
+<Mosque />`,
+    react: deep_import('react'),
+    vue: `<script setup>
+${deep_import('vue')}
+</script>
+
+<template>
+    <Mosque />
+</template>`,
+}
+
+export const deep_import_example = id => DEEP_IMPORT_EXAMPLES[id]
 
 export const islamicon_class_example = `.islamicon { color: #1f6b55; }
 .islamicon-kaaba { color: #a8741a; }`
@@ -63,6 +92,18 @@ export function Toolbar() {
         </nav>
     )
 }`
+
+export const vue_props_example = `<script setup>
+import {Mosque, Kaaba, Quran} from '${package_name('vue')}'
+</script>
+
+<template>
+    <Mosque />
+    <Kaaba :size="32" color="#1f6b55" />
+    <Quran :stroke-width="1.4" class="text-amber-700" />
+</template>`
+
+export const PROPS_EXAMPLES = {svelte: svelte_props_example, react: react_props_example, vue: vue_props_example}
 
 export const get_html_example = () => /* @wc-include */ `<button class="prayer-button">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"

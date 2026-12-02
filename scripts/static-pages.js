@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {PACKAGES, REPO_URL} from '../src/lib/constants.svelte.js'
 import {svg_document} from '../src/lib/frame.js'
 import {icon_page_meta, page_title, SITE} from '../src/lib/site.js'
-import {install_command, react_usage, svelte_usage} from '../src/lib/snippets.svelte.js'
+import {install_command, USAGE} from '../src/lib/snippets.svelte.js'
 import {category_title, icon_about, icon_difference, icon_title} from './icon-catalog.js'
 import {alternates_for, escape_attr, escape_text, public_path, public_url, stamp_head} from './static-head.js'
 
@@ -84,7 +84,7 @@ export function icon_page_body(icon, language, related, family) {
         [
             `<h2>${escape_text(pkg.label)}</h2>`,
             code_block(install_command('pnpm', pkg.name)),
-            code_block((pkg.id === 'svelte' ? svelte_usage : react_usage)(icon.component)),
+            code_block(USAGE[pkg.id](icon.component)),
         ].join('\n'),
     )
     return [

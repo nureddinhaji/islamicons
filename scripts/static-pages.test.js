@@ -67,6 +67,22 @@ test('the page drawing carries the islamicon classes', () => {
     assert.ok(drawing.endsWith(' class="islamicon islamicon-mosque">'))
 })
 
+test('an icon page shows how to install and use every component package', () => {
+    for (const language of ['ar', 'en']) {
+        const html = page(mosque, language)
+        for (const [label, name] of [
+            ['Svelte', '@islamicons/svelte'],
+            ['React', '@islamicons/react'],
+            ['Vue', '@islamicons/vue'],
+        ]) {
+            const block = html.split(`<h2>${label}</h2>`)[1]?.split('<h2>')[0]
+            assert.ok(block, `${language} ${label}`)
+            assert.ok(block.includes(`pnpm add ${name}`), `${language} ${label}`)
+            assert.ok(block.includes(`import {Mosque} from '${name}'`), `${language} ${label}`)
+        }
+    }
+})
+
 test('the canonical is the page itself and the alternates are reciprocal', () => {
     const ar = hrefs(page(mosque, 'ar'), 'alternate')
     const en = hrefs(page(mosque, 'en'), 'alternate')
@@ -239,8 +255,8 @@ for (const language of ['ar', 'en']) {
     test(`a variant without about text has a specific description in ${language}`, () => {
         const html = page({...minaret_left, about: '', about_en: ''}, language)
         const expected = english
-            ? 'A version of the Mosque icon (left minaret), free and open source. Copy the SVG, download a PNG, or use it in React and Svelte.'
-            : 'نسخة من أيقونة «مسجد» (مئذنة يسرى)، مجانية ومفتوحة المصدر: انسخها SVG أو نزّلها PNG، أو استعملها في React وSvelte.'
+            ? 'A version of the Mosque icon (left minaret), free and open source. Copy the SVG, download a PNG, or use it in React, Svelte and Vue.'
+            : 'نسخة من أيقونة «مسجد» (مئذنة يسرى)، مجانية ومفتوحة المصدر: انسخها SVG أو نزّلها PNG، أو استعملها في React وSvelte وVue.'
         assert.equal(description_meta(html, 'description'), expected)
         assert.equal(description_meta(html, 'og:description'), expected)
         assert.equal(image_data(html).description, expected)

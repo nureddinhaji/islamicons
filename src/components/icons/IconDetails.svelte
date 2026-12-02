@@ -34,24 +34,25 @@
     <Tabs.Root value="svg" class="gap-3">
         <Tabs.List class="w-full">
             <Tabs.Trigger value="svg" class="text-muted-foreground">SVG</Tabs.Trigger>
-            <Tabs.Trigger value="svelte" class="text-muted-foreground">Svelte</Tabs.Trigger>
-            <Tabs.Trigger value="react" class="text-muted-foreground">React</Tabs.Trigger>
+            {#each PACKAGES as pkg (pkg.id)}
+                <Tabs.Trigger value={pkg.id} class="text-muted-foreground">{pkg.label}</Tabs.Trigger>
+            {/each}
         </Tabs.List>
         <Tabs.Content value="svg">
             {#key icon.name}
                 <CodeBlock code={svg_code} caption="{icon.name}.svg" />
             {/key}
         </Tabs.Content>
-        {#each [{id: 'svelte', code: svelte_usage(icon.component, options)}, {id: 'react', code: react_usage(icon.component, options)}] as tab (tab.id)}
-            <Tabs.Content value={tab.id} class="flex flex-col gap-2">
+        {#each PACKAGES as pkg (pkg.id)}
+            <Tabs.Content value={pkg.id} class="flex flex-col gap-2">
                 <p class="flex items-center gap-1.5 text-sm text-muted-foreground">
                     <Icon id="book-open" class="size-4" />
-                    <a href={href_in(`/guide#${tab.id}`)} class="underline underline-offset-4 hover:text-foreground"
+                    <a href={href_in(`/guide#${pkg.id}`)} class="underline underline-offset-4 hover:text-foreground"
                         >تثبيت الحزمة وخصائصها</a
                     >
                 </p>
                 {#key icon.name}
-                    <CodeBlock code={tab.code} caption={PACKAGES.find(pkg => pkg.id === tab.id).name} />
+                    <CodeBlock code={USAGE[pkg.id](icon.component, options)} caption={pkg.name} />
                 {/key}
             </Tabs.Content>
         {/each}
@@ -112,7 +113,7 @@ import {PACKAGES} from '~/lib/constants.svelte.js'
 import {customizer} from '~/lib/customizer.svelte.js'
 import {category_by_id, icon_by_name, icons, to_svg} from '~/lib/icons.js'
 import {href_in} from '~/lib/locale.js'
-import {react_usage, svelte_usage} from '~/lib/snippets.svelte.js'
+import {USAGE} from '~/lib/snippets.svelte.js'
 import Icon from '$icon'
 import * as Tabs from '$ui/tabs/index.js'
 
