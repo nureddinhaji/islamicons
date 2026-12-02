@@ -69,8 +69,8 @@
 
 ### تُرسم بسُمك ٢ وتُعرض بسُمك ١٫٥
 
-الرسم بسُمك ٢ وغني بالتفاصيل. وكل ما تعرضه المكتبة أو تصدّره (الموقع، ورمز SVG المنسوخ، والتنزيلات، والحزم
-الثلاث) يعرضه ملفَّ SVG قياسياً ٢٤×٢٤ بسُمك ١٫٥، مكبَّراً حول مركزه حتى تقف حافة الخط على بُعد وحدة من حدود اللوحة:
+الرسم بسُمك ٢ وغني بالتفاصيل. وكل ما تعرضه المكتبة أو تصدّره (الموقع، ورمز SVG المنسوخ، والتنزيلات، والحزم)
+يعرضه ملفَّ SVG قياسياً ٢٤×٢٤ بسُمك ١٫٥، مكبَّراً حول مركزه حتى تقف حافة الخط على بُعد وحدة من حدود اللوحة:
 
 <div dir="ltr">
 
@@ -81,8 +81,8 @@ scale = 1.1 − strokeWidth / 20        (1.025 at 1.5; art within 2–22, so 12 
 </div>
 
 يفعل ذلك `src/lib/frame.js` دون DOM، بالدالة `frame_inner(inner, strokeWidth)`، فيتشارك الموقع و`scripts/check-icons.js`
-و`scripts/build-packages.js`، الذي يكتب ملفات الحزم، تنفيذاً واحداً. ومكوّنا Svelte وReact يعيدان المعادلة أعلاه
-بسطر واحد حين يتغير السُمك، ويحرس اختبارٌ تطابقهما.
+و`scripts/build-packages.js`، الذي يكتب ملفات الحزم، تنفيذاً واحداً. ومكوّنات Svelte وReact وVue تعيد المعادلة أعلاه
+بسطر واحد حين يتغير السُمك، ويحرس اختبارٌ تطابقها.
 
 - الخط الأخف يرسم الأيقونة أكبر قليلاً، والأثقل أصغر قليلاً، فيبقى الحبر دائماً بين ١ و٢٣. وعند سُمك ٢ يكون المقياس ١،
   فيرسم الملف الرسم الأصل بلا تغيير.
@@ -110,7 +110,7 @@ scale = 1.1 − strokeWidth / 20        (1.025 at 1.5; art within 2–22, so 12 
 - `src/lib/frame.js`: إطار العرض، وهو هندسة خالصة. و`src/lib/icon-file.js`: القارئ الوحيد لملفات الأيقونات.
   و`scripts/check-icons.js`: المعايير في صورة فحص.
 - `src/`: الموقع (Svelte 5 وnavgo وTailwind 4 وbits-ui). ويحمّل `src/lib/icons.js` مجلد `icons/` عند البناء.
-- `packages/`: الحزم المنشورة على npm، `svg` و`svelte` و`react`. يكتب `scripts/build-packages.js` أيقوناتها من `icons/`،
+- `packages/`: الحزم المنشورة على npm، `svg` و`svelte` و`react` و`vue`. يكتب `scripts/build-packages.js` أيقوناتها من `icons/`،
   ولا يُكتب يدوياً إلا المكوّن المشترك وأنواعه وملف `readme.md` واختباراتها.
 
 ### التطوير
@@ -228,7 +228,7 @@ Naming, so the set reads as one. `pnpm check:icons` enforces the title, order an
 ### Drawn at 2, shown at 1.5
 
 The art is drawn at stroke 2 and is rich in detail. Everything the library shows or exports — the site, copied SVG,
-downloads, the three packages — renders it as a standard 24×24 SVG at stroke 1.5, with the art scaled about the
+downloads, the packages — renders it as a standard 24×24 SVG at stroke 1.5, with the art scaled about the
 centre so the outer edge of the stroke stops one unit inside the box:
 
 ```
@@ -236,7 +236,7 @@ scale = 1.1 − strokeWidth / 20        (1.025 at 1.5; art within 2–22, so 12 
 ```
 
 `src/lib/frame.js` does this without a DOM (`frame_inner(inner, strokeWidth)`), so the site, `scripts/check-icons.js`
-and `scripts/build-packages.js`, which writes the packages' files, share one implementation. The Svelte and React
+and `scripts/build-packages.js`, which writes the packages' files, share one implementation. The Svelte, React and Vue
 components repeat the formula above in one line for a changed stroke, and a test keeps them in step.
 
 - A lighter line draws the art slightly larger and a heavier one slightly smaller, so the ink always stays within 1–23.
@@ -264,7 +264,7 @@ components repeat the formula above in one line for a changed stroke, and a test
 - `src/lib/frame.js` — the presentation frame (pure geometry). `src/lib/icon-file.js` — the one reader of icon files.
   `scripts/check-icons.js` — the standard, as a check.
 - `src/` — the site (Svelte 5, navgo, Tailwind 4, bits-ui). `src/lib/icons.js` loads `icons/` at build time.
-- `packages/` — the packages published on npm: `svg`, `svelte` and `react`. `scripts/build-packages.js` writes their
+- `packages/` — the packages published on npm: `svg`, `svelte`, `react` and `vue`. `scripts/build-packages.js` writes their
   icons from `icons/`; only the shared component, its types, the `readme.md` and the tests are written by hand.
 
 ### Development

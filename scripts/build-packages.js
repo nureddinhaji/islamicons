@@ -10,6 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const icons_dir = path.join(root, 'icons')
 const out = path.resolve(process.argv[2] || path.join(root, 'packages'))
 const react_sources = path.join(root, 'packages', 'react', 'src')
+const vue_sources = path.join(root, 'packages', 'vue', 'src')
 
 const read_json = file => JSON.parse(readFileSync(path.join(icons_dir, file), 'utf8'))
 const categories = read_json('_categories.json')
@@ -47,7 +48,7 @@ function write_svg_package(icons, dir) {
 const preview = icon =>
     Buffer.from(icon.file.replace('<svg ', '<svg style="background:#fff;border-radius:2px" ')).toString('base64')
 
-// The editor hover for each component, in both packages: titles, the icon's page on the site, and a preview.
+// The editor hover for each component, in the component packages: titles, the icon's page on the site, and a preview.
 const hover_lines = icon => [
     `${icon.meta.title} (${icon.meta.title_en}): https://islamicons.org/?icon=${icon.name}`,
     '',
@@ -124,6 +125,39 @@ function write_react_package(icons, dir) {
     copyFileSync(path.join(root, 'LICENSE'), path.join(dir, 'LICENSE'))
 }
 
+// The annotation lets a bundler drop an icon that is imported nowhere: the module's only statement is this call.
+const vue_component = icon => `import create_icon from '../Icon.js'
+
+export default /* @__PURE__ */ create_icon('${icon.name}', '${icon.component}', ${JSON.stringify(icon.nodes)})
+`
+
+const vue_types = icon => `import type {IconComponent} from '../types.js'
+
+/**
+${hover_lines(icon)
+    .map(line => ` *${line && ` ${line}`}`)
+    .join('\n')}
+ */
+declare const ${icon.component}: IconComponent
+export default ${icon.component}
+`
+
+// Vue, like React, ships what is written here plus the hand-written Icon.js and types.d.ts: no build step.
+function write_vue_package(icons, dir) {
+    const dist = fresh_dir(path.join(dir, 'dist'))
+    mkdirSync(path.join(dist, 'icons'))
+    for (const icon of icons) {
+        writeFileSync(path.join(dist, 'icons', `${icon.name}.js`), vue_component(icon))
+        writeFileSync(path.join(dist, 'icons', `${icon.name}.d.ts`), vue_types(icon))
+    }
+    const exports = icons.map(icon => `export {default as ${icon.component}} from './icons/${icon.name}.js'`)
+    const type_exports = [...exports, "export type {IconComponent, IconProps} from './types.js'"]
+    writeFileSync(path.join(dist, 'index.js'), `${exports.join('\n')}\n`)
+    writeFileSync(path.join(dist, 'index.d.ts'), `${type_exports.join('\n')}\n`)
+    for (const file of ['Icon.js', 'types.d.ts']) copyFileSync(path.join(vue_sources, file), path.join(dist, file))
+    copyFileSync(path.join(root, 'LICENSE'), path.join(dir, 'LICENSE'))
+}
+
 const names = readdirSync(icons_dir)
     .filter(file => file.endsWith('.svg'))
     .map(file => file.slice(0, -'.svg'.length))
@@ -132,4 +166,5 @@ const icons = names.map(read_package_icon)
 write_svg_package(icons, path.join(out, 'svg'))
 write_svelte_sources(icons, path.join(out, 'svelte'))
 write_react_package(icons, path.join(out, 'react'))
+write_vue_package(icons, path.join(out, 'vue'))
 console.log(`${icons.length} icons written to ${path.relative(process.cwd(), out) || '.'}`)

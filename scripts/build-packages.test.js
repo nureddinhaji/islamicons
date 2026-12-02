@@ -34,6 +34,7 @@ for (const [folder, file] of [
     ['svg/icons', 'stale.svg'],
     ['svelte/src/icons', 'stale.svelte'],
     ['react/dist/icons', 'stale.js'],
+    ['vue/dist/icons', 'stale.js'],
 ]) {
     mkdirSync(path.join(first, folder), {recursive: true})
     writeFileSync(path.join(first, folder, file), 'stale')
@@ -43,6 +44,7 @@ const svg_package = path.join(first, 'svg')
 const files_dir = path.join(svg_package, 'icons')
 const svelte_src = path.join(first, 'svelte', 'src')
 const react_dist = path.join(first, 'react', 'dist')
+const vue_dist = path.join(first, 'vue', 'dist')
 
 test('every icon has exactly one file, and a stale file is gone', () => {
     assert.deepEqual(readdirSync(files_dir).sort(), names.map(name => `${name}.svg`).sort())
@@ -93,6 +95,42 @@ test('React ships the hand-written component and types unchanged, and both barre
     assert.equal(
         readFileSync(path.join(react_dist, 'index.d.ts'), 'utf8'),
         `${[...expected, "export type {IconProps} from './types.js'"].join('\n')}\n`,
+    )
+})
+
+test('every icon has one Vue module and its types, and a stale file is gone', () => {
+    const files = readdirSync(path.join(vue_dist, 'icons')).sort()
+    assert.deepEqual(files, names.flatMap(name => [`${name}.d.ts`, `${name}.js`]).sort())
+})
+
+test('each Vue module carries the shapes of its package file and names its icon', () => {
+    for (const name of names) {
+        const source = readFileSync(path.join(vue_dist, 'icons', `${name}.js`), 'utf8')
+        const [, icon, component, nodes] = /^export default \/\* @__PURE__ \*\/ create_icon\('([a-z0-9-]+)', '(\w+)', (.+)\)$/m.exec(
+            source,
+        )
+        const file = read_icon(readFileSync(path.join(files_dir, `${name}.svg`), 'utf8'))
+        assert.deepEqual(
+            JSON.parse(nodes),
+            file.elements.map(({tag, attrs}) => [tag, {...attrs}]),
+            name,
+        )
+        assert.equal(icon, name)
+        assert.equal(component, to_pascal_case(name))
+    }
+})
+
+test('Vue ships the hand-written component and types unchanged, and both barrels list every icon', () => {
+    for (const file of ['Icon.js', 'types.d.ts'])
+        assert.equal(
+            readFileSync(path.join(vue_dist, file), 'utf8'),
+            readFileSync(path.join(root, 'packages', 'vue', 'src', file), 'utf8'),
+        )
+    const expected = names.map(name => `export {default as ${to_pascal_case(name)}} from './icons/${name}.js'`)
+    assert.equal(readFileSync(path.join(vue_dist, 'index.js'), 'utf8'), `${expected.join('\n')}\n`)
+    assert.equal(
+        readFileSync(path.join(vue_dist, 'index.d.ts'), 'utf8'),
+        `${[...expected, "export type {IconComponent, IconProps} from './types.js'"].join('\n')}\n`,
     )
 })
 

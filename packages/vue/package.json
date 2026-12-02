@@ -1,0 +1,57 @@
+{
+  "name": "@islamicons/vue",
+  "version": "0.0.0",
+  "description": "Open-source Islamic icons as Vue 3 components: one component per icon, tree-shakeable, typed.",
+  "license": "MIT",
+  "author": "Nureddin Haji",
+  "homepage": "https://islamicons.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nureddinhaji/islamicons.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/nureddinhaji/islamicons/issues",
+  "keywords": [
+    "icons",
+    "svg",
+    "vue",
+    "islamic",
+    "muslim",
+    "arabic",
+    "rtl",
+    "islamicons"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js && tsc -p test && tsc -p test/tsconfig.nodenext.json",
+    "check": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "publint": "^0.3.25",
+    "typescript": "~6.0.3",
+    "vite": "^8.2.2",
+    "vue": "^3.5.0"
+  }
+}
