@@ -13,11 +13,19 @@
   <path d="M5.45 20.5h9.5l6-5a1.8 1.8 0 0 0-2.4-2.7L15.4 15.15"/>
   <path d="M5.45 14.5h2.5c1.2 0 2-.8 3.5-.8h2a1.8 1.8 0 0 1 0 3.6H10.45"/>
   <circle cx="12.5" cy="2.75" r="0.25" fill="currentColor"/>
+  <path d="M12.5 2.75h.01"/>
   <circle cx="11" cy="5.35" r="0.25" fill="currentColor"/>
+  <path d="M11 5.35h.01"/>
   <circle cx="14" cy="5.35" r="0.25" fill="currentColor"/>
+  <path d="M14 5.35h.01"/>
   <circle cx="9.5" cy="7.95" r="0.25" fill="currentColor"/>
+  <path d="M9.5 7.95h.01"/>
   <circle cx="12.5" cy="7.95" r="0.25" fill="currentColor"/>
+  <path d="M12.5 7.95h.01"/>
   <circle cx="15.5" cy="7.95" r="0.25" fill="currentColor"/>
+  <path d="M15.5 7.95h.01"/>
   <circle cx="11" cy="10.55" r="0.25" fill="currentColor"/>
+  <path d="M11 10.55h.01"/>
   <circle cx="14" cy="10.55" r="0.25" fill="currentColor"/>
+  <path d="M14 10.55h.01"/>
 </svg>
