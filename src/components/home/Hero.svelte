@@ -213,7 +213,8 @@ function swap() {
 // The old line retracts the way it was drawn; Web Animations outrank the .draw-icon fill that holds it drawn.
 function undraw(node) {
     const timing = {duration: UNDRAW, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards'}
-    for (const path of node.querySelectorAll('[pathLength]')) path.animate({strokeDashoffset: [0, 1]}, timing)
+    for (const path of node.querySelectorAll('[pathLength]'))
+        path.animate({strokeDashoffset: [0, 'var(--draw-dash)']}, timing)
     for (const part of node.querySelectorAll('[fill="currentColor"]')) part.animate({opacity: [1, 0]}, timing)
     return {duration: UNDRAW}
 }

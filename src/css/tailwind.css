@@ -180,7 +180,7 @@
 /* Strokes are injected with pathLength="1", so one dash covers any path length. */
 @keyframes draw-stroke {
   from {
-    stroke-dashoffset: 1;
+    stroke-dashoffset: var(--draw-dash);
   }
   to {
     stroke-dashoffset: 0;
@@ -196,10 +196,15 @@
   }
 }
 
+/* Chromium measures a small arc by its chord, up to π/(2√2) ≈ 1.111 short; a dash of 1 would leave a gap at its end. */
+.draw-icon {
+  --draw-dash: 1.12;
+}
+
 /* The --draw-* variables let one drawing (the hero logo) set a calmer pace; icons keep these defaults. */
 .draw-icon :where([pathLength]) {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-dasharray: var(--draw-dash);
+  stroke-dashoffset: var(--draw-dash);
   animation: draw-stroke var(--draw-duration, 0.9s) var(--draw-ease, var(--ease-out-quint)) forwards;
   animation-delay: calc(var(--i, 0) * var(--draw-step, 110ms) + var(--draw-delay, 0ms));
 }
