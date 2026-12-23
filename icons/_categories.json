@@ -307,6 +307,7 @@
     "icon": "halal",
     "icons": [
       "halal",
+      "halal-scan",
       "haram",
       "alcohol-off",
       "alcohol-bottle-off",
