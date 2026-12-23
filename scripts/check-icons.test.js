@@ -117,6 +117,10 @@ const crafted = {
     'bad and negative values': [svg('<circle cx="abc" cy="12" r="-3"/>'), /cx must be a plain decimal/],
     'script prefix': [rejected['script prefix'][0], /file must start with <svg/],
     'no shapes': [rejected['no shapes'][0], /has no shapes/],
+    'hollow solid dot': [
+        svg('<circle cx="12" cy="12" r="0.5" fill="currentColor"/>'),
+        /a solid circle under r 0\.8 needs <path d="M12 12h\.01"\/>/,
+    ],
     'root toString': [svg(SHAPE, {extra: ' toString="x"'}), /unexpected root attribute toString/],
 }
 

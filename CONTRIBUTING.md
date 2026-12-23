@@ -55,6 +55,8 @@
   و`stroke="currentColor"` و`stroke-width="2"` و`stroke-linecap="round"` و`stroke-linejoin="round"`.
 - **العناصر:** `path` و`circle` و`ellipse` و`rect` و`line` و`polyline` و`polygon`، بخصائص الهندسة وحدها، مع
   `fill="currentColor"` على الأجزاء المصمتة عمداً (نجمة `star-and-crescent`، والنسخ `filled`).
+- **النقاط المصمتة الصغيرة:** كل دائرة مصمتة يقل `r` فيها عن 0.8 معها `<path d="M<cx> <cy>h.01"/>` في مركزها، وإلا رسمتها
+  المتصفحات حلقة مفرغة.
 - **الممنوع:** المعرّفات والفئات والأنماط والتحويلات والأقنعة والمجموعات والنصوص، كي تعمل الأيقونة في أي صفحة ولا تتعارض
   نسختان منها.
 - **الحدود:** كل مسار بين ٢ و٢٢، أي هامش بكسل حول خط سُمكه ٢. وتُقاس المنحنيات والأقواس على امتدادها لا عند أطرافها
@@ -212,6 +214,8 @@ Naming, so the set reads as one. `pnpm check:icons` enforces the title, order an
   `fill="none"`, `stroke="currentColor"`, `stroke-width="2"`, `stroke-linecap="round"`, `stroke-linejoin="round"`.
 - **Elements:** `path`, `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon`, with geometry attributes only, plus
   `fill="currentColor"` on deliberately solid parts (the star of `star-and-crescent`, the `*-filled` variants).
+- **Small solid dots:** a solid circle under `r` 0.8 has a `<path d="M<cx> <cy>h.01"/>` at its centre, or browsers draw
+  it as a ring.
 - **Forbidden:** ids, classes, styles, transforms, masks, groups and text, so an icon works on any page and two copies
   never clash.
 - **Bounds:** every path stays within 2–22 — a 1 px margin around a 2 px stroke. Curves and arcs are measured along

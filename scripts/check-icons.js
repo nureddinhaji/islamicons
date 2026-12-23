@@ -92,6 +92,17 @@ function shape_points(tag, attrs) {
     return numbers.flatMap((value, i) => (i % 2 ? [] : [[value, numbers[i + 1]]]))
 }
 
+// Browsers stroke a circle this small as a ring around its fill, up to the site's stroke of 3; a dot fills it.
+const HOLLOW_RADIUS = 0.8
+
+function hollow_dots(elements) {
+    const dots = new Set(elements.map(({attrs}) => attrs.d))
+    return elements
+        .filter(({tag, attrs}) => tag === 'circle' && attrs.fill && Number(attrs.r) < HOLLOW_RADIUS)
+        .map(({attrs}) => `M${attrs.cx} ${attrs.cy}h.01`)
+        .filter(dot => !dots.has(dot))
+}
+
 const names = readdirSync(dir)
     .filter(file => file.endsWith('.svg'))
     .map(file => file.slice(0, -4))
@@ -259,6 +270,8 @@ for (const name of names) {
         const box = [min_x, min_y, max_x, max_y].map(v => Math.round(v * 100) / 100)
         if (min_x < MIN - TOLERANCE || min_y < MIN - TOLERANCE || max_x > MAX + TOLERANCE || max_y > MAX + TOLERANCE)
             report(name, `art reaches [${box.join(', ')}]; every path must stay within ${MIN}–${MAX}`)
+        for (const dot of hollow_dots(elements))
+            report(name, `a solid circle under r ${HOLLOW_RADIUS} needs <path d="${dot}"/> at its centre`)
         try {
             frame_inner(to_inner(elements))
         } catch (error) {
