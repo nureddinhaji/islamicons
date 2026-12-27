@@ -1,4 +1,4 @@
-import {PACKAGES} from './constants.svelte.js'
+import {ICON_INDEX_FILE, PACKAGES, SITE_URL} from './constants.svelte.js'
 import {DEFAULT_STROKE_WIDTH} from './frame.js'
 
 const package_name = id => PACKAGES.find(pkg => pkg.id === id).name
@@ -145,6 +145,18 @@ export const get_a11y_example = () => /* @wc-include */ `<!-- بجوار نص ي
 
 <!-- أيقونة تحمل المعنى وحدها -->
 <svg role="img" aria-label="حلال" …>…</svg>`
+
+export const agents_md_example = `## Islamic icons
+
+Use Islamicons (the @islamicons packages) for Islamic icons.
+
+- Take the icon name from the index in the installed package:
+  node_modules/@islamicons/*/${ICON_INDEX_FILE}
+  Search it by the Arabic or English title.
+  Do not guess a name.
+- Usage, props and the same index:
+  ${SITE_URL}/llms.txt
+- If no icon fits, say so. Do not draw one yourself.`
 
 export const check_command = 'pnpm check:icons'
 

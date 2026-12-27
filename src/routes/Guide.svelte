@@ -183,6 +183,35 @@
                 </div>
             </section>
 
+            <section id="agents" class="flex flex-col gap-5">
+                <h2 class="text-2xl">الوكلاء البرمجيون</h2>
+                <p>
+                    إن كنت تبني مشروعك بمساعدة وكيل برمجي، مثل Claude Code، فدلّه على فهرس الأيقونات ليأخذ منه الاسم
+                    الصحيح، بدل أن يخمّنه أو يرسم الأيقونة بنفسه. والفهرس نص صغير فيه اسم كل أيقونة وعنواناها العربي
+                    والإنجليزي، وتجده في موضعين:
+                </p>
+                <ul class="flex flex-col gap-2">
+                    <li>
+                        <code dir="ltr" class="font-mono">{ICON_INDEX_FILE}</code>: ملف في كل حزمة من الحزم الأربع، يطابق
+                        الإصدار المثبّت في مشروعك.
+                    </li>
+                    <li>
+                        <!-- target="_top" so navgo leaves the file to the browser: it is not a route. -->
+                        <a
+                            href="{SITE_URL}/llms.txt"
+                            target="_top"
+                            dir="ltr"
+                            class="font-mono text-primary underline underline-offset-4">llms.txt</a
+                        >: ملف في الموقع، فيه الفهرس مع طريقة الاستعمال والخصائص.
+                    </li>
+                </ul>
+                <p>
+                    انسخ هذا المقطع إلى ملف <code dir="ltr" class="font-mono">AGENTS.md</code> في مشروعك، أو إلى الملف
+                    الذي يقرؤه وكيلك، مثل <code dir="ltr" class="font-mono">CLAUDE.md</code>:
+                </p>
+                <CodeBlock code={agents_md_example} caption="AGENTS.md" />
+            </section>
+
             <section id="styling" class="flex flex-col gap-5">
                 <h2 class="text-2xl">التنسيق</h2>
                 <p>الأيقونة عنصر <code dir="ltr" class="font-mono">svg</code> عادي، فتنسّقها كما تنسّق أي عنصر:</p>
@@ -444,12 +473,13 @@
 import CodeBlock from '~/components/CodeBlock.svelte'
 import InstallCommand from '~/components/InstallCommand.svelte'
 import IslamIcon from '~/components/IslamIcon.svelte'
-import {PACKAGES, SVG_PACKAGE} from '~/lib/constants.svelte.js'
+import {ICON_INDEX_FILE, PACKAGES, SITE_URL, SVG_PACKAGE} from '~/lib/constants.svelte.js'
 import {count_icons} from '~/lib/format.js'
 import {DEFAULT_STROKE_WIDTH} from '~/lib/frame.js'
 import {icon_named, icons} from '~/lib/icons.js'
 import {href_in} from '~/lib/locale.js'
 import {
+    agents_md_example,
     check_command,
     deep_import_example,
     get_a11y_example,
@@ -477,6 +507,7 @@ const CONTENTS = [
             {id: 'svg-package', title: 'ملفات SVG'},
             ...PACKAGES.map(pkg => ({id: pkg.id, title: pkg.label})),
             {id: 'props', title: 'الخصائص'},
+            {id: 'agents', title: 'الوكلاء البرمجيون'},
         ],
     },
     {

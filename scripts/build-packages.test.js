@@ -8,6 +8,8 @@ import {fileURLToPath} from 'node:url'
 
 import {frame_inner, svg_document} from '../src/lib/frame.js'
 import {icon_inner, read_icon, to_pascal_case} from '../src/lib/icon-file.js'
+import {read_catalog} from './icon-catalog.js'
+import {icon_index} from './llms-txt.js'
 
 const generator = fileURLToPath(new URL('./build-packages.js', import.meta.url))
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -198,5 +200,14 @@ test('two runs write identical bytes', () => {
     for (const entry of listing(first)) {
         const file = path.join(first, entry)
         if (statSync(file).isFile()) assert.ok(readFileSync(file).equals(readFileSync(path.join(second, entry))), entry)
+    }
+})
+
+test('every package holds the same icon index, and publishes it', () => {
+    const index = icon_index(read_catalog())
+    for (const id of ['svg', 'svelte', 'react', 'vue']) {
+        assert.equal(readFileSync(path.join(first, id, 'icons.md'), 'utf8'), index, id)
+        const {files} = read_json(path.join(root, 'packages', id, 'package.json'))
+        assert.ok(files.includes('icons.md'), id)
     }
 })

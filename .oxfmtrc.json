@@ -25,6 +25,7 @@
     "!/packages",
     "/packages/**/*.json",
     "/packages/*/dist",
+    "/packages/*/icons.md",
     "/packages/svelte/src/icons",
     "/packages/svelte/src/index.js",
     "/packages/svg/icons"

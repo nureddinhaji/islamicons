@@ -67,6 +67,9 @@ import Mosque from '@islamicons/vue/icons/mosque'
 - **&#x2066;`ref`&#x2069;:** يصل إلى عنصر &#x2066;`svg`&#x2069; نفسه.
 - **الحافة:** يترك الرسم هامشاً داخل لوحته بأي سُمك، فلا يقصّ المتصفح حافته في الأحجام المعتادة، حتى الكسرية منها وعند تكبير الصفحة.
 
+**للوكلاء البرمجيين:** في الحزمة ملف &#x2066;`icons.md`&#x2069;، وهو فهرس فيه اسم كل أيقونة وعنواناها العربي والإنجليزي، فيأخذ منه الوكيل الاسم
+الصحيح بدل أن يخمّنه. وتجد الفهرس نفسه مع طريقة الاستعمال في [islamicons.org/llms.txt](https://islamicons.org/llms.txt).
+
 دليل الاستخدام كاملاً: [islamicons.org/guide](https://islamicons.org/guide).
 
 ### الرخصة
@@ -128,6 +131,10 @@ import Mosque from '@islamicons/vue/icons/mosque'
 - **`ref`:** reaches the `svg` element itself.
 - **Edge:** at any stroke the drawing keeps a margin inside its box, so browsers do not shave its edge at the usual
   sizes, fractional ones and page zoom included.
+
+**For coding agents:** the package holds `icons.md`, an index of every icon's name with its Arabic and English titles, so
+an agent takes the right name instead of guessing it. The same index, with usage, is at
+[islamicons.org/llms.txt](https://islamicons.org/llms.txt).
 
 The full guide: [islamicons.org/en/guide](https://islamicons.org/en/guide).
 

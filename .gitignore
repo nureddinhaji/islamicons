@@ -14,6 +14,7 @@ tmp/
 
 /packages/*/dist
 /packages/*/LICENSE
+/packages/*/icons.md
 /packages/svg/icons
 /packages/svg/icons.json
 /packages/svelte/src/icons

@@ -3,8 +3,11 @@ import {copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {ICON_INDEX_FILE} from '../src/lib/constants.svelte.js'
 import {frame_inner, svg_document} from '../src/lib/frame.js'
 import {icon_inner, read_icon, to_pascal_case} from '../src/lib/icon-file.js'
+import {read_catalog} from './icon-catalog.js'
+import {icon_index} from './llms-txt.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const icons_dir = path.join(root, 'icons')
@@ -167,4 +170,6 @@ write_svg_package(icons, path.join(out, 'svg'))
 write_svelte_sources(icons, path.join(out, 'svelte'))
 write_react_package(icons, path.join(out, 'react'))
 write_vue_package(icons, path.join(out, 'vue'))
+const index = icon_index(read_catalog())
+for (const id of ['svg', 'svelte', 'react', 'vue']) writeFileSync(path.join(out, id, ICON_INDEX_FILE), index)
 console.log(`${icons.length} icons written to ${path.relative(process.cwd(), out) || '.'}`)

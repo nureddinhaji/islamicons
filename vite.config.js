@@ -8,6 +8,7 @@ import domain from 'vite-plugin-domain'
 import {wuchale} from 'wuchale/vite'
 
 import {read_catalog} from './scripts/icon-catalog.js'
+import {llms_txt} from './scripts/llms-txt.js'
 import {robots_txt, sitemap_xml} from './scripts/sitemap.js'
 import {alternates_for, public_path, stamp_head} from './scripts/static-head.js'
 import {
@@ -97,6 +98,7 @@ function static_heads() {
                 write_dist(`svg/${icon.name}.svg`, icon.framed_svg)
             }
             write_dist('robots.txt', robots_txt(origin))
+            write_dist('llms.txt', llms_txt(catalog))
             // Sitemap URLs must be absolute.
             if (origin) {
                 const pages = HEAD_DOCS.map(doc => ({

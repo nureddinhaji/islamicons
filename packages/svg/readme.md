@@ -51,6 +51,9 @@ pnpm add @islamicons/svg
 - **إمكانية الوصول:** أضف &#x2066;`aria-hidden="true"`&#x2069; إن كان بجوار الأيقونة نص يقول معناها، وإلا فأعطها &#x2066;`role="img"`&#x2069;
   و&#x2066;`aria-label`&#x2069;.
 
+**للوكلاء البرمجيين:** في الحزمة ملف &#x2066;`icons.md`&#x2069;، وهو فهرس فيه اسم كل أيقونة وعنواناها العربي والإنجليزي، فيأخذ منه الوكيل الاسم
+الصحيح بدل أن يخمّنه. وتجد الفهرس نفسه مع طريقة الاستعمال في [islamicons.org/llms.txt](https://islamicons.org/llms.txt).
+
 دليل الاستخدام كاملاً: [islamicons.org/guide](https://islamicons.org/guide).
 
 ### الرخصة
@@ -85,6 +88,10 @@ pnpm add @islamicons/svg
 - **Class:** every file carries `islamicon` and `islamicon-<name>`, the same as the Svelte, React and Vue components, so one CSS rule can style them all.
 - **Accessibility:** add `aria-hidden="true"` when text beside the icon already says what it means; otherwise give it
   `role="img"` and an `aria-label`.
+
+**For coding agents:** the package holds `icons.md`, an index of every icon's name with its Arabic and English titles, so
+an agent takes the right name instead of guessing it. The same index, with usage, is at
+[islamicons.org/llms.txt](https://islamicons.org/llms.txt).
 
 The full guide: [islamicons.org/en/guide](https://islamicons.org/en/guide).
 

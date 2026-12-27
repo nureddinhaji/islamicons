@@ -24,7 +24,8 @@
   "sideEffects": false,
   "files": [
     "icons",
-    "icons.json"
+    "icons.json",
+    "icons.md"
   ],
   "exports": {
     "./icons/*": "./icons/*",

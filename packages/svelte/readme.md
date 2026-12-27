@@ -61,6 +61,9 @@ import Mosque from '@islamicons/svelte/icons/mosque'
 - **فئة مشتركة:** على كل أيقونة الفئتان &#x2066;`islamicon`&#x2069; و&#x2066;`islamicon-<name>`&#x2069;، فتنسّق الأيقونات كلها من CSS بقاعدة واحدة.
 - **الحافة:** يترك الرسم هامشاً داخل لوحته بأي سُمك، فلا يقصّ المتصفح حافته في الأحجام المعتادة، حتى الكسرية منها وعند تكبير الصفحة.
 
+**للوكلاء البرمجيين:** في الحزمة ملف &#x2066;`icons.md`&#x2069;، وهو فهرس فيه اسم كل أيقونة وعنواناها العربي والإنجليزي، فيأخذ منه الوكيل الاسم
+الصحيح بدل أن يخمّنه. وتجد الفهرس نفسه مع طريقة الاستعمال في [islamicons.org/llms.txt](https://islamicons.org/llms.txt).
+
 دليل الاستخدام كاملاً: [islamicons.org/guide](https://islamicons.org/guide).
 
 ### الرخصة
@@ -115,6 +118,10 @@ import Mosque from '@islamicons/svelte/icons/mosque'
 - **A shared class:** every icon carries `islamicon` and `islamicon-<name>`, so one CSS rule can style them all.
 - **Edge:** at any stroke the drawing keeps a margin inside its box, so browsers do not shave its edge at the usual
   sizes, fractional ones and page zoom included.
+
+**For coding agents:** the package holds `icons.md`, an index of every icon's name with its Arabic and English titles, so
+an agent takes the right name instead of guessing it. The same index, with usage, is at
+[islamicons.org/llms.txt](https://islamicons.org/llms.txt).
 
 The full guide: [islamicons.org/en/guide](https://islamicons.org/en/guide).
 

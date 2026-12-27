@@ -3,9 +3,14 @@ export const get_nav_links = () => [
     {path: '/guide', label: 'دليل الاستخدام', icon: 'book-open'},
 ]
 
+export const SITE_URL = 'https://islamicons.org'
+
 export const REPO_URL = 'https://github.com/nureddinhaji/islamicons'
 
 export const SVG_PACKAGE = '@islamicons/svg'
+
+// The icon list for coding agents, at the root of every package.
+export const ICON_INDEX_FILE = 'icons.md'
 
 export const PACKAGES = [
     {id: 'svelte', label: 'Svelte', name: '@islamicons/svelte', file: 'App.svelte'},
