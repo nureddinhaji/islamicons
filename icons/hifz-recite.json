@@ -1,0 +1,25 @@
+{
+  "title": "الحفظ (تسميع)",
+  "title_en": "Hifz (recite)",
+  "variant_of": "hifz",
+  "tags": [
+    "تسميع القرآن",
+    "تسميع الحفظ",
+    "سمع لي",
+    "تلاوة من الحفظ",
+    "تصحيح التلاوة",
+    "عرض الحفظ",
+    "حفظ",
+    "قرآن",
+    "tasmee",
+    "tasmi",
+    "recite from memory",
+    "recitation test",
+    "recitation correction",
+    "memorization",
+    "hifdh",
+    "quran"
+  ],
+  "about": "التسميع هو أن يتلو الحافظ ما حفظه من القرآن دون النظر في المصحف، ويستمع إليه من يصحح له. المصحف في الرسم مغلق، وهذا ما يميزه عن «قارئ القرآن» و«التلاوة». يمكن استخدام الرمز لبدء التسميع في تطبيق يتابع التلاوة ويصححها، أو لموعد التسميع مع المعلم، أو لتسجيل الأخطاء والدرجة في منصة لحلقات القرآن.",
+  "about_en": "Reciting hifz, known as tasmee, means reciting memorized Quran without looking at the page while a listener corrects mistakes. The book in the drawing is closed, which sets it apart from Qari and Tilawa. The icon can start a recitation check in an app that follows the reciter’s voice, book a session with a teacher, or record mistakes and grades on a Quran class platform."
+}
