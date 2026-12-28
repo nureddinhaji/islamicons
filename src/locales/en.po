@@ -323,7 +323,7 @@ msgstr "Not allowed"
 
 #: src/routes/Guide.svelte
 msgid "لا معرّفات ولا فئات ولا أنماط ولا تحويلات ولا أقنعة ولا مجموعات ولا نصوص، كي تعمل الأيقونة في أي صفحة ولا تتعارض نسختان منها. والملف هو جذر svg تتبعه أشكال مغلقة ذاتياً لا غير، بعلامات تنصيص مزدوجة وأرقام عشرية عادية، وما لا يستطيع الفحص قراءته يفشل، ويرفض الموقع تحميله."
-msgstr "No ids, classes, styles, transforms, masks, groups or text, so an icon works on any page and two copies never clash. The file is an svg root followed only by self-contained shapes, with double quotes and plain decimal numbers. Anything the checker cannot read fails, and the site refuses to load it."
+msgstr "No ids, classes, styles, transforms, masks, groups or text, so an icon works on any page and two copies never clash. The file is an svg root followed only by self-closing shapes, with double quotes and plain decimal numbers. Anything the checker cannot read fails, and the site refuses to load it."
 
 #: src/routes/Guide.svelte
 msgid "البيانات"
