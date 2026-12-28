@@ -1,0 +1,23 @@
+{
+  "title": "الإجازة",
+  "title_en": "Ijazah",
+  "tags": [
+    "إجازة قرآنية",
+    "إجازة بالسند",
+    "إجازة علمية",
+    "سند",
+    "مجاز",
+    "شهادة قرآنية",
+    "إذن بالرواية",
+    "ijaza",
+    "ijaazah",
+    "ijazat",
+    "sanad",
+    "certificate",
+    "certification",
+    "license to teach",
+    "authorization"
+  ],
+  "about": "الإجازة إذن من الشيخ لطالبه بأن يروي عنه أو يقرئ غيره، وتذكر فيها سلسلة من أخذ عنهم. في الرسم ورقة مكتوبة حدها الأيمن هو سلسلة السند، أما «الإسناد» فيدل على السلسلة نفسها. يمكن استخدام الرمز لبرامج الإجازة في منصة للمقارئ، أو لشارة المعلم المجاز، أو لحفظ وثائق الإجازات في ملف الطالب.",
+  "about_en": "An ijazah is a teacher’s permission for a student to transmit a text or teach recitation, usually naming the chain of teachers behind it. The drawing is a written page whose right edge is that chain, while Isnad stands for the chain itself. The icon can mark ijazah programs on a Quran learning platform, badge a certified teacher, or store ijazah documents in a student’s profile."
+}
