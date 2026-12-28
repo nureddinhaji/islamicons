@@ -1,0 +1,25 @@
+{
+  "title": "الحفظ (إخفاء الآيات)",
+  "title_en": "Hifz (hide verses)",
+  "variant_of": "hifz",
+  "tags": [
+    "إخفاء النص",
+    "إخفاء المصحف",
+    "اختبار الحفظ",
+    "اختبار ذاتي",
+    "عين",
+    "حفظ",
+    "قرآن",
+    "hide ayahs",
+    "hide text",
+    "hidden verses",
+    "self-test",
+    "memorization test",
+    "eye",
+    "memorization",
+    "hifdh",
+    "quran"
+  ],
+  "about": "إخفاء الآيات يحجب نص المصحف عن القارئ ليختبر حفظه، ثم يظهره عند الحاجة. تدل العين المشطوبة فوق المصحف على أن الآيات محجوبة، أما «التشكيل (مخفي)» فيخفي الحركات وحدها. يمكن استخدام الرمز لزر إخفاء الآيات في صفحة المصحف، أو لبدء اختبار ذاتي في تطبيق للتحفيظ، أو لإظهار الآية التالية عند التعثر.",
+  "about_en": "Hiding verses covers the text of the Quran page so readers can test what they have memorized, then reveal it when needed. A crossed-out eye above the open book marks the verses as hidden; Diacritics (hidden) hides only the vowel marks. The icon can toggle verses on a Quran page, start a self-test in a memorization app, or label a practice mode that reveals one verse at a time."
+}
