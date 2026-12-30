@@ -1,0 +1,103 @@
+name: flutter-ios
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/flutter-ios.yml
+      - packages/flutter/example/ios/**
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  # git does not hold the font and the Dart files built from icons/.
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+      - run: mise exec uv@0.9.3 -- pnpm build:flutter
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flutter-generated
+          path: |
+            packages/flutter/fonts/Islamicons.ttf
+            packages/flutter/lib/islamicons.dart
+            packages/flutter/example/lib/catalog.dart
+          if-no-files-found: error
+          retention-days: 1
+
+  device:
+    needs: generate
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: packages/flutter/example
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: flutter-generated
+          path: packages/flutter
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: xcodebuild -version
+      - run: flutter build ios --release --no-codesign
+      # An .ipa is a zip, so the app keeps the file modes that the artifact's own zip drops.
+      - name: Pack the unsigned app
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          test -x "$app/Runner"
+          test -s "$app/Frameworks/Flutter.framework/Flutter"
+          test -s "$app/Frameworks/App.framework/App"
+          test -s "$app/Frameworks/App.framework/flutter_assets/packages/islamicons/fonts/Islamicons.ttf"
+          mkdir Payload
+          cp -R "$app" Payload/
+          zip -qry islamicons-gallery.ipa Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: islamicons-gallery-ios
+          path: packages/flutter/example/islamicons-gallery.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+  simulator:
+    needs: generate
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: packages/flutter/example
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: flutter-generated
+          path: packages/flutter
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: ios/screenshots/capture.sh "$RUNNER_TEMP/screenshots"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: islamicons-gallery-screenshots
+          path: ${{ runner.temp }}/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
