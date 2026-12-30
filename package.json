@@ -37,7 +37,9 @@
   },
   "scripts": {
     "build": "node scripts/check-icons.js && vite build",
+    "build:flutter": "node scripts/check-icons.js && node scripts/flutter/build.js",
     "build:packages": "node scripts/check-icons.js && node scripts/build-packages.js && pnpm --filter @islamicons/svelte run package",
+    "check:flutter": "node scripts/flutter/check-glyphs.js",
     "check:icons": "node scripts/check-icons.js",
     "check:packages": "pnpm --filter './packages/*' --if-present run check",
     "dev": "vite dev",
@@ -50,6 +52,7 @@
     "preview:readme": "node scripts/readme-preview.js",
     "sheet": "node scripts/sheet.js",
     "test": "node --test scripts/*.test.js",
+    "test:flutter": "node --test scripts/flutter/*.test.js",
     "test:packages": "pnpm --filter './packages/*' --if-present run test"
   },
   "browserslist": [

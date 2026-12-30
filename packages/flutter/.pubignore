@@ -1,0 +1,11 @@
+.dart_tool/
+build/
+pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies
+# Reads icons/ of the repository, which the package does not hold.
+/test/
+# `flutter create .` writes these again.
+/example/android/
+/example/ios/
+/example/.metadata

@@ -1,0 +1,30 @@
+name: islamicons
+description: Open-source Islamic icons for Flutter's Icon widget, with a stroke you can set. One variable font, no dependencies, and only the icons you use reach your release build.
+version: 0.0.0
+homepage: https://islamicons.org
+repository: https://github.com/nureddinhaji/islamicons/tree/main/packages/flutter
+issue_tracker: https://github.com/nureddinhaji/islamicons/issues
+topics:
+    - icons
+    - islamic
+    - arabic
+    - ui
+
+environment:
+    sdk: ^3.0.0
+    flutter: '>=3.10.0'
+
+dependencies:
+    flutter:
+        sdk: flutter
+
+dev_dependencies:
+    flutter_lints: '>=2.0.0 <7.0.0'
+    flutter_test:
+        sdk: flutter
+
+flutter:
+    fonts:
+        - family: Islamicons
+          fonts:
+              - asset: fonts/Islamicons.ttf

@@ -21,4 +21,7 @@ tmp/
 /packages/svelte/src/index.js
 /packages/svelte/.svelte-kit
 /packages/*/test/.vite-entry-*
+/packages/flutter/fonts
+/packages/flutter/lib/islamicons.dart
+/packages/flutter/example/lib/catalog.dart
 /release

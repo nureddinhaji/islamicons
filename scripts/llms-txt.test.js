@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {readdirSync, readFileSync} from 'node:fs'
+import {existsSync, readdirSync, readFileSync} from 'node:fs'
 import path from 'node:path'
 import {test} from 'node:test'
 import {fileURLToPath} from 'node:url'
@@ -42,8 +42,10 @@ for (const [label, text] of [
     })
 }
 
-test('every package path in llms.txt is exported by a package that exists', () => {
-    const ids = readdirSync(path.join(root, 'packages'))
+test('every npm package path in llms.txt is exported by a package that exists', () => {
+    const ids = readdirSync(path.join(root, 'packages')).filter(id =>
+        existsSync(path.join(root, 'packages', id, 'package.json')),
+    )
     const mentions = [...llms.matchAll(/(?<!node_modules\/)@islamicons\/([a-z]+)(?:\/([\w./<>-]+))?/g)]
     assert.deepEqual([...new Set(mentions.map(([, id]) => id))].sort(), ids.sort())
     for (const [mention, id, subpath] of mentions) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
-import {cpSync, mkdtempSync, readdirSync, readFileSync, rmSync} from 'node:fs'
+import {cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync} from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {after, test} from 'node:test'
@@ -8,7 +8,8 @@ import {fileURLToPath} from 'node:url'
 
 const script = fileURLToPath(new URL('./release-version.js', import.meta.url))
 const packages_dir = fileURLToPath(new URL('../packages', import.meta.url))
-const names = readdirSync(packages_dir).filter(name => !name.startsWith('.'))
+// The npm packages; packages/flutter has a pubspec.yaml instead.
+const names = readdirSync(packages_dir).filter(name => existsSync(path.join(packages_dir, name, 'package.json')))
 
 const temp = mkdtempSync(path.join(os.tmpdir(), 'islamicons-release-'))
 after(() => rmSync(temp, {recursive: true, force: true}))
