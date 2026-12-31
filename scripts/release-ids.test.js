@@ -23,16 +23,24 @@ const env = {
 }
 const git = (cwd, ...args) => execFileSync('git', args, {cwd, env, stdio: 'pipe'})
 
-// One commit per step, holding exactly its icons and categories, tagged when the step names a tag.
+const number_all = icons => Object.fromEntries(icons.map(name => [name, `e0${name.charCodeAt(0).toString(16)}`]))
+
+// One commit per step, tagged when it names a tag; font numbers outlive their icon, and `codepoints: null` leaves the file out.
 function repo(...steps) {
     const dir = mkdtempSync(path.join(temp, 'repo-'))
     git(dir, 'init', '-q', '-b', 'main')
     const icons_dir = path.join(dir, 'icons')
-    for (const {icons, categories = ['x'], tag} of steps) {
+    const flutter_dir = path.join(dir, 'scripts', 'flutter')
+    let numbered = {}
+    for (const {icons, categories = ['x'], codepoints = {...numbered, ...number_all(icons)}, tag} of steps) {
+        numbered = codepoints
         rmSync(icons_dir, {recursive: true, force: true})
         mkdirSync(icons_dir)
         for (const name of icons) writeFileSync(path.join(icons_dir, `${name}.svg`), '')
         writeFileSync(path.join(icons_dir, '_categories.json'), JSON.stringify(categories.map(id => ({id, icons}))))
+        rmSync(flutter_dir, {recursive: true, force: true})
+        mkdirSync(flutter_dir, {recursive: true})
+        if (codepoints) writeFileSync(path.join(flutter_dir, 'codepoints.json'), JSON.stringify(codepoints))
         git(dir, 'add', '-A')
         git(dir, '-c', 'commit.gpgsign=false', 'commit', '-q', '-m', tag ?? 'head')
         if (tag) git(dir, '-c', 'tag.gpgsign=false', 'tag', tag)
@@ -102,4 +110,22 @@ test('a removed category id fails within a major', () => {
 test('added category ids pass', () => {
     const dir = repo({tag: 'v1.0.0', icons: ['a'], categories: ['x']}, {icons: ['a'], categories: ['x', 'y']})
     expect(run(dir, 'v1.1.0'), 0, /1 category ids, 0 removed/)
+})
+
+test('an icon with no font number fails, even with no earlier release', () => {
+    const dir = repo({icons: ['a', 'b'], codepoints: {a: 'e000'}})
+    expect(run(dir, 'v1.0.0'), 1, /no number in .*codepoints\.json for b: run pnpm build:flutter/)
+})
+
+test('a published font number that moves or goes fails, even on a new major', () => {
+    const published = {tag: 'v1.0.0', icons: ['a'], codepoints: {a: 'e000', gone: 'e001'}}
+    const moved = repo(published, {icons: ['a'], codepoints: {a: 'e002', gone: 'e001'}})
+    expect(run(moved, 'v2.0.0'), 1, /changes the published number of a in/)
+    const dropped = repo(published, {icons: ['a'], codepoints: {a: 'e000'}})
+    expect(run(dropped, 'v1.1.0'), 1, /changes the published number of gone in/)
+})
+
+test('a release before the font numbers existed leaves them nothing to compare', () => {
+    const dir = repo({tag: 'v1.9.0', icons: ['a'], codepoints: null}, {icons: ['a', 'b']})
+    expect(run(dir, 'v1.10.0'), 0, /1 icon ids, 0 removed/)
 })

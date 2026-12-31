@@ -12,6 +12,11 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+env:
+  FLUTTER_VERSION: 3.50.4
+  # The Dart inside that Flutter.
+  DART_VERSION: 3.14.4
+
 jobs:
   # Installs, builds and tests; never holds the OIDC permission.
   pack:
@@ -37,10 +42,28 @@ jobs:
       - run: pnpm check:icons && pnpm test && pnpm lint && pnpm format:check
       - run: pnpm build:packages && pnpm test:packages && pnpm check:packages
       - run: pnpm pack:packages
+      # Pinned to a commit: this job also packs what npm gets.
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: mise exec uv@0.9.3 -- pnpm build:flutter
+      - run: mise exec uv@0.9.3 -- pnpm check:flutter
+      - run: mise exec uv@0.9.3 -- pnpm test:flutter
+      - run: flutter test
+        working-directory: packages/flutter
+      - run: flutter test
+        working-directory: packages/flutter/example
+      - run: pnpm pack:flutter
       - uses: actions/upload-artifact@v7
         with:
           name: tarballs
           path: release/*.tgz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flutter-package
+          path: release/islamicons-*.tar.gz
           if-no-files-found: error
 
   # Runs no project code: publishes the tarballs tested above, after the author approves the `npm` environment.
@@ -74,3 +97,53 @@ jobs:
             # `./` keeps it a file: npm reads a path with a slash and no `./` as a GitHub `owner/repo`.
             npm publish "./$file" --access public --tag "$DIST_TAG"
           done
+
+  # Its own job, so a skipped release asks for no approval and a pub.dev outage after `pack` does not hold npm.
+  pub-status:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      publish: ${{ steps.status.outputs.publish }}
+    steps:
+      - id: status
+        name: Ask pub.dev whether this version can be published
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=${TAG#v}
+          code=$(curl -sS --retry 3 --max-time 30 -H 'Accept: application/vnd.pub.v2+json' -o package.json -w '%{http_code}' https://pub.dev/api/packages/islamicons)
+          if [ "$code" = 404 ]; then
+            publish=false
+            message="islamicons is not on pub.dev yet, and its first version is published by hand: download the flutter-package artifact of this run and publish it with dart pub publish --from-archive."
+          elif [ "$code" != 200 ]; then
+            echo "::error title=pub.dev::pub.dev answered $code; nothing was published there. Run this job again."
+            exit 1
+          elif [ "$(jq --arg version "$version" 'any(.versions[]; .version == $version)' package.json)" = true ]; then
+            publish=false
+            message="islamicons $version is already on pub.dev."
+          else
+            publish=true
+            message="islamicons $version goes to pub.dev once the pub.dev environment is approved."
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "::notice title=pub.dev::$message"
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
+
+  # Runs no project code: publishes the archive tested above, after the author approves the `pub.dev` environment.
+  publish-pub:
+    needs: pub-status
+    if: needs.pub-status.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: pub.dev
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: flutter-package
+      # Gives `dart pub` the short-lived GitHub token that pub.dev trusts.
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: ${{ env.DART_VERSION }}
+      - run: dart pub publish --force --from-archive="$(ls islamicons-*.tar.gz)"

@@ -1,4 +1,5 @@
-// Stamps a release tag's version into every package before packing. Usage: node scripts/release-version.js <tag> [dir]
+// Stamps a release tag's version into every package before packing: package.json for npm, pubspec.yaml and
+// CHANGELOG.md for pub.dev. Usage: node scripts/release-version.js <tag> [dir]
 // Prints `dist_tag=next` for a pre-release, `dist_tag=latest` otherwise, as its only output (for $GITHUB_OUTPUT).
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
@@ -19,17 +20,35 @@ if (!match) {
 }
 const [, version, prerelease] = match
 
-const manifests = readdirSync(dir)
-    .map(name => path.join(dir, name, 'package.json'))
-    .filter(file => existsSync(file))
-    .sort()
-if (!manifests.length) {
+const packages_with = file =>
+    readdirSync(dir)
+        .map(name => path.join(dir, name))
+        .filter(package_dir => existsSync(path.join(package_dir, file)))
+        .sort()
+
+const npm_packages = packages_with('package.json')
+if (!npm_packages.length) {
     console.error(`release-version: no packages in ${dir}`)
     process.exit(1)
 }
-for (const file of manifests) {
+for (const package_dir of npm_packages) {
+    const file = path.join(package_dir, 'package.json')
     const manifest = JSON.parse(readFileSync(file, 'utf8'))
     writeFileSync(file, `${JSON.stringify({...manifest, version}, null, 2)}\n`)
     console.error(`release-version: ${manifest.name} ${version}`)
+}
+for (const package_dir of packages_with('pubspec.yaml')) {
+    const pubspec_file = path.join(package_dir, 'pubspec.yaml')
+    const changelog_file = path.join(package_dir, 'CHANGELOG.md')
+    const pubspec = readFileSync(pubspec_file, 'utf8')
+    const changelog = readFileSync(changelog_file, 'utf8')
+    const stamped = /^version: (.+)$/m.exec(pubspec)?.[1]
+    if (!stamped || !changelog.startsWith(`## ${stamped}\n`)) {
+        console.error(`release-version: ${changelog_file} does not open with the version of pubspec.yaml`)
+        process.exit(1)
+    }
+    writeFileSync(pubspec_file, pubspec.replace(/^version: .+$/m, `version: ${version}`))
+    writeFileSync(changelog_file, changelog.replaceAll(stamped, version))
+    console.error(`release-version: ${path.basename(package_dir)} ${version}`)
 }
 console.log(`dist_tag=${prerelease ? 'next' : 'latest'}`)

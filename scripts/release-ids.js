@@ -1,7 +1,9 @@
-// Fails a release that removes an icon or category id published in an earlier release of the same major.
+// Fails a release that drops an id published in the same major, or whose Flutter font numbers are missing or changed.
 // Usage: node scripts/release-ids.js <tag>, after release-version.js has checked the tag.
 import {execFileSync} from 'node:child_process'
 import {readdirSync, readFileSync} from 'node:fs'
+
+const CODEPOINTS = 'scripts/flutter/codepoints.json'
 
 const [tag = ''] = process.argv.slice(2)
 
@@ -22,6 +24,16 @@ if (git('rev-parse', '--is-shallow-repository') === 'true') {
     process.exit(1)
 }
 
+const icons = svg_ids(readdirSync('icons'))
+const codepoints = JSON.parse(readFileSync(CODEPOINTS, 'utf8'))
+const unnumbered = icons.filter(id => !Object.hasOwn(codepoints, id))
+if (unnumbered.length) {
+    console.error(
+        `release-ids: no number in ${CODEPOINTS} for ${unnumbered.join(', ')}: run pnpm build:flutter and commit the file`,
+    )
+    process.exit(1)
+}
+
 // Numeric, so v1.10.0 is above v1.9.0; the requested tag is never below itself, even when it already points at HEAD.
 const baseline = git('tag', '--merged', 'HEAD', '--list', 'v*')
     .split('\n')
@@ -37,7 +49,7 @@ const published = git('ls-tree', '--name-only', baseline, 'icons/')
     .split('\n')
     .map(file => file.slice('icons/'.length))
 const kinds = [
-    ['icon', svg_ids(published), svg_ids(readdirSync('icons'))],
+    ['icon', svg_ids(published), icons],
     [
         'category',
         published.includes('_categories.json') ? category_ids(git('show', `${baseline}:icons/_categories.json`)) : [],
@@ -50,6 +62,14 @@ console.error(
         kinds.map(({kind, before, removed}) => `${before.length} ${kind} ids, ${removed.length} removed`).join('; '),
 )
 
+// Refused on a new major too: an app may have stored the number.
+const published_codepoints = git('ls-tree', '--name-only', baseline, CODEPOINTS)
+    ? JSON.parse(git('show', `${baseline}:${CODEPOINTS}`))
+    : {}
+const renumbered = Object.keys(published_codepoints).filter(id => codepoints[id] !== published_codepoints[id])
+if (renumbered.length)
+    console.error(`release-ids: ${tag} changes the published number of ${renumbered.join(', ')} in ${CODEPOINTS}`)
+
 const new_major = version[0] > core(baseline)[0]
 for (const {kind, removed} of kinds.filter(({removed}) => removed.length))
     console.error(
@@ -57,4 +77,4 @@ for (const {kind, removed} of kinds.filter(({removed}) => removed.length))
             ? `release-ids: warning: ${tag} removes ${kind} ids ${removed.join(', ')}`
             : `release-ids: ${tag} removes ${kind} ids ${removed.join(', ')}: a removed ${kind} id needs a major version`,
     )
-process.exit(!new_major && kinds.some(({removed}) => removed.length) ? 1 : 0)
+process.exit(renumbered.length || (!new_major && kinds.some(({removed}) => removed.length)) ? 1 : 0)
