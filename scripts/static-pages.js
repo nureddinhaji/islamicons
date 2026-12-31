@@ -1,10 +1,10 @@
 // What a crawler reads without running the app. main.svelte.js removes it before mounting, so visitors never see it.
 import {readFileSync} from 'node:fs'
 
-import {PACKAGES, REPO_URL} from '../src/lib/constants.svelte.js'
+import {FLUTTER_PACKAGE, PACKAGES, REPO_URL} from '../src/lib/constants.svelte.js'
 import {svg_document} from '../src/lib/frame.js'
 import {icon_page_meta, page_title, SITE} from '../src/lib/site.js'
-import {install_command, USAGE} from '../src/lib/snippets.svelte.js'
+import {flutter_install_command, install_command, USAGE} from '../src/lib/snippets.svelte.js'
 import {category_title, icon_about, icon_difference, icon_title} from './icon-catalog.js'
 import {alternates_for, escape_attr, escape_text, public_path, public_url, stamp_head} from './static-head.js'
 
@@ -80,13 +80,12 @@ export function icon_page_body(icon, language, related, family) {
         '<svg ',
         () => `<svg role="img" aria-label="${escape_attr(title)}" `,
     )
-    const usage = PACKAGES.map(pkg =>
-        [
-            `<h2>${escape_text(pkg.label)}</h2>`,
-            code_block(install_command('pnpm', pkg.name)),
-            code_block(USAGE[pkg.id](icon.component)),
-        ].join('\n'),
-    )
+    const package_usage = ({id, label}, install) =>
+        [`<h2>${escape_text(label)}</h2>`, code_block(install), code_block(USAGE[id](icon.component))].join('\n')
+    const usage = [
+        ...PACKAGES.map(pkg => package_usage(pkg, install_command('pnpm', pkg.name))),
+        package_usage(FLUTTER_PACKAGE, flutter_install_command),
+    ]
     return [
         '<div data-static-body>',
         site_nav(language, icon_route(icon.name)),

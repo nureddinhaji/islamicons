@@ -107,7 +107,7 @@ import {onDestroy} from 'svelte'
 import {cubicOut} from 'svelte/easing'
 import {prefersReducedMotion} from 'svelte/motion'
 
-import {PACKAGES} from '~/lib/constants.svelte.js'
+import {FLUTTER_PACKAGE, PACKAGES} from '~/lib/constants.svelte.js'
 import {count_icons} from '~/lib/format.js'
 import {category_named, icon_named, icons} from '~/lib/icons.js'
 import {href_in} from '~/lib/locale.js'
@@ -137,7 +137,7 @@ const featured = [
     'qibla-compass',
 ].map(icon_named)
 
-const TARGETS = [{id: 'svg', label: 'SVG'}, ...PACKAGES]
+const TARGETS = [{id: 'svg', label: 'SVG'}, ...PACKAGES, FLUTTER_PACKAGE]
 
 // Base icons only (variant titles carry parentheses), and never the sacred names in a game of swaps.
 const SACRED = category_named('sacred-names').id

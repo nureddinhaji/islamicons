@@ -80,6 +80,11 @@ test('an icon page shows how to install and use every component package', () => 
             assert.ok(block.includes(`pnpm add ${name}`), `${language} ${label}`)
             assert.ok(block.includes(`import {Mosque} from '${name}'`), `${language} ${label}`)
         }
+        const flutter = html.split('<h2>Flutter</h2>')[1]?.split('<h2>')[0]
+        assert.ok(flutter, `${language} Flutter`)
+        assert.ok(flutter.includes('flutter pub add islamicons'), language)
+        assert.ok(flutter.includes('Icon(Islamicons.mosque)'), language)
+        assert.doesNotMatch(flutter, /pnpm|npm/, language)
     }
 })
 
@@ -255,8 +260,8 @@ for (const language of ['ar', 'en']) {
     test(`a variant without about text has a specific description in ${language}`, () => {
         const html = page({...minaret_left, about: '', about_en: ''}, language)
         const expected = english
-            ? 'A version of the Mosque icon (left minaret), free and open source. Copy the SVG, download a PNG, or use it in React, Svelte and Vue.'
-            : 'نسخة من أيقونة «مسجد» (مئذنة يسرى)، مجانية ومفتوحة المصدر: انسخها SVG أو نزّلها PNG، أو استعملها في React وSvelte وVue.'
+            ? 'A version of the Mosque icon (left minaret), free and open source. Copy the SVG, download a PNG, or use it in React, Svelte, Vue and Flutter.'
+            : 'نسخة من أيقونة «مسجد» (مئذنة يسرى)، مجانية ومفتوحة المصدر: انسخها SVG أو نزّلها PNG، أو استعملها في React وSvelte وVue وFlutter.'
         assert.equal(description_meta(html, 'description'), expected)
         assert.equal(description_meta(html, 'og:description'), expected)
         assert.equal(image_data(html).description, expected)

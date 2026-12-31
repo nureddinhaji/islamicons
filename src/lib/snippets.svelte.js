@@ -1,5 +1,6 @@
-import {ICON_INDEX_FILE, PACKAGES, SITE_URL} from './constants.svelte.js'
+import {FLUTTER_PACKAGE, ICON_INDEX_FILE, PACKAGES, SITE_URL} from './constants.svelte.js'
 import {DEFAULT_STROKE_WIDTH} from './frame.js'
+import {to_camel_case} from './icon-file.js'
 
 const package_name = id => PACKAGES.find(pkg => pkg.id === id).name
 
@@ -43,12 +44,36 @@ import {${component}} from '${package_name('vue')}'
     <${component}${vue_props(options)} />
 </template>`
 
-export const USAGE = {svelte: svelte_usage, react: react_usage, vue: vue_usage}
+// The heaviest stroke in the font: a larger weight draws the same line.
+export const FLUTTER_MAX_STROKE = 2.5
+
+export const flutter_weight = stroke_width =>
+    Math.round((Math.min(stroke_width, FLUTTER_MAX_STROKE) - DEFAULT_STROKE_WIDTH) * 400 + 400)
+
+const flutter_color = hex => `Color(0xFF${hex.slice(1).toUpperCase()})`
+
+const FLUTTER_IMPORTS = `import 'package:flutter/widgets.dart';
+import 'package:${FLUTTER_PACKAGE.name}/${FLUTTER_PACKAGE.name}.dart';`
+
+export function flutter_usage(component, {size = 24, stroke_width = DEFAULT_STROKE_WIDTH, color = ''} = {}) {
+    const args = [`Islamicons.${to_camel_case(component)}`]
+    if (size !== 24) args.push(`size: ${size}`)
+    if (color) args.push(`color: ${flutter_color(color)}`)
+    if (stroke_width !== DEFAULT_STROKE_WIDTH) args.push(`weight: ${flutter_weight(stroke_width)}`)
+    const icon = args.length > 1 ? `Icon(\n${args.map(arg => `  ${arg},\n`).join('')})` : `Icon(${args[0]})`
+    return `${FLUTTER_IMPORTS}
+
+const icon = ${icon};`
+}
+
+export const USAGE = {svelte: svelte_usage, react: react_usage, vue: vue_usage, flutter: flutter_usage}
 
 export const PACKAGE_MANAGERS = ['pnpm', 'npm', 'yarn', 'bun']
 const ADD_COMMANDS = {pnpm: 'pnpm add', npm: 'npm install', yarn: 'yarn add', bun: 'bun add'}
 
 export const install_command = (manager, name) => `${ADD_COMMANDS[manager]} ${name}`
+
+export const flutter_install_command = `flutter pub add ${FLUTTER_PACKAGE.name}`
 
 const deep_import = id => `import Mosque from '${package_name(id)}/icons/mosque'`
 
@@ -105,6 +130,23 @@ import {Mosque, Kaaba, Quran} from '${package_name('vue')}'
 
 export const PROPS_EXAMPLES = {svelte: svelte_props_example, react: react_props_example, vue: vue_props_example}
 
+export const flutter_example = `${FLUTTER_IMPORTS}
+
+class Toolbar extends StatelessWidget {
+  const Toolbar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      children: [
+        Icon(Islamicons.mosque),
+        Icon(Islamicons.kaaba, size: 32, color: ${flutter_color('#1f6b55')}),
+        Icon(Islamicons.quran, weight: ${flutter_weight(1.4)}),
+      ],
+    );
+  }
+}`
+
 export const get_html_example = () => /* @wc-include */ `<button class="prayer-button">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
        fill="none" stroke="currentColor" stroke-width="${DEFAULT_STROKE_WIDTH}"
@@ -148,12 +190,15 @@ export const get_a11y_example = () => /* @wc-include */ `<!-- بجوار نص ي
 
 export const agents_md_example = `## Islamic icons
 
-Use Islamicons (the @islamicons packages) for Islamic icons.
+Use Islamicons for Islamic icons: the @islamicons packages on npm, or
+${FLUTTER_PACKAGE.name} on pub.dev for Flutter.
 
 - Take the icon name from the index in the installed package:
   node_modules/@islamicons/*/${ICON_INDEX_FILE}
   Search it by the Arabic or English title.
   Do not guess a name.
+- In Flutter the package holds no index: take the name from llms.txt below
+  and write it in camelCase, Islamicons.prayerBeads for prayer-beads.
 - Usage, props and the same index:
   ${SITE_URL}/llms.txt
 - If no icon fits, say so. Do not draw one yourself.`

@@ -5,7 +5,7 @@ import {test} from 'node:test'
 import {fileURLToPath} from 'node:url'
 
 import {PACKAGES} from '../src/lib/constants.svelte.js'
-import {to_pascal_case} from '../src/lib/icon-file.js'
+import {to_camel_case, to_pascal_case} from '../src/lib/icon-file.js'
 import {agents_md_example} from '../src/lib/snippets.svelte.js'
 import {read_catalog} from './icon-catalog.js'
 import {icon_index, llms_txt} from './llms-txt.js'
@@ -75,6 +75,17 @@ test('every component and prop in the llms.txt examples exists', () => {
         const types = readFileSync(path.join(root, 'packages', id, 'src', 'types.d.ts'), 'utf8')
         for (const prop of props) assert.match(types, new RegExp(`^    ${prop}\\?:`, 'm'), `${id} ${prop}`)
     }
+})
+
+test('llms.txt installs the Flutter package from pub.dev and names only constants that exist', () => {
+    const section = llms.split('### Flutter')[1].split('\n### ')[0]
+    assert.ok(section.includes('flutter pub add islamicons'))
+    assert.ok(section.includes('https://pub.dev/packages/islamicons'))
+    assert.doesNotMatch(section, /pnpm|npm (install|add)|npmjs/)
+    const constants = new Set(names.map(to_camel_case))
+    const mentioned = [...`${llms}${agents_md_example}`.matchAll(/Islamicons\.([a-z]\w*)/g)].map(match => match[1])
+    assert.ok(mentioned.length >= 5)
+    for (const constant of mentioned) assert.ok(constants.has(constant), constant)
 })
 
 test('the AGENTS.md snippet points at the packaged index and at llms.txt', () => {

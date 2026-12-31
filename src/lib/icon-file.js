@@ -4,6 +4,9 @@ import {parse_path} from './frame.js'
 // One rule for the site's usage snippets and the packages' exports, so the import a visitor copies always exists.
 export const to_pascal_case = name => name.replace(/(^|-)(\w)/g, (_, _sep, char) => char.toUpperCase())
 
+// The Flutter package's constants, written by scripts/flutter/build.js; takes a component name too.
+export const to_camel_case = name => to_pascal_case(name).replace(/^./, char => char.toLowerCase())
+
 // Null-prototype so a parsed name such as `constructor` or `toString` can never hit Object.prototype.
 export const ROOT_ATTRS = {
     __proto__: null,

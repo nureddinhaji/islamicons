@@ -34,7 +34,7 @@
     <Tabs.Root value="svg" class="gap-3">
         <Tabs.List class="w-full">
             <Tabs.Trigger value="svg" class="text-muted-foreground">SVG</Tabs.Trigger>
-            {#each PACKAGES as pkg (pkg.id)}
+            {#each CODE_PACKAGES as pkg (pkg.id)}
                 <Tabs.Trigger value={pkg.id} class="text-muted-foreground">{pkg.label}</Tabs.Trigger>
             {/each}
         </Tabs.List>
@@ -43,7 +43,7 @@
                 <CodeBlock code={svg_code} caption="{icon.name}.svg" />
             {/key}
         </Tabs.Content>
-        {#each PACKAGES as pkg (pkg.id)}
+        {#each CODE_PACKAGES as pkg (pkg.id)}
             <Tabs.Content value={pkg.id} class="flex flex-col gap-2">
                 <p class="flex items-center gap-1.5 text-sm text-muted-foreground">
                     <Icon id="book-open" class="size-4" />
@@ -54,6 +54,13 @@
                 {#key icon.name}
                     <CodeBlock code={USAGE[pkg.id](icon.component, options)} caption={pkg.name} />
                 {/key}
+                {#if pkg.id === 'flutter' && options.stroke_width > FLUTTER_MAX_STROKE}
+                    <p class="text-sm text-muted-foreground">
+                        أثقل خط في حزمة Flutter يقابل السُمك <code dir="ltr" class="font-mono">{FLUTTER_MAX_STROKE}</code
+                        >، وهو
+                        <code dir="ltr" class="font-mono">weight: {flutter_weight(FLUTTER_MAX_STROKE)}</code>.
+                    </p>
+                {/if}
             </Tabs.Content>
         {/each}
     </Tabs.Root>
@@ -109,11 +116,11 @@
 {/snippet}
 
 <script>
-import {PACKAGES} from '~/lib/constants.svelte.js'
+import {FLUTTER_PACKAGE, PACKAGES} from '~/lib/constants.svelte.js'
 import {customizer} from '~/lib/customizer.svelte.js'
 import {category_by_id, icon_by_name, icons, to_svg} from '~/lib/icons.js'
 import {href_in} from '~/lib/locale.js'
-import {USAGE} from '~/lib/snippets.svelte.js'
+import {FLUTTER_MAX_STROKE, flutter_weight, USAGE} from '~/lib/snippets.svelte.js'
 import Icon from '$icon'
 import * as Tabs from '$ui/tabs/index.js'
 
@@ -122,6 +129,7 @@ import IslamIcon from '../IslamIcon.svelte'
 import KeylineCanvas from '../KeylineCanvas.svelte'
 import IconActions from './IconActions.svelte'
 
+const CODE_PACKAGES = [...PACKAGES, FLUTTER_PACKAGE]
 const LINK_CLASS = 'text-primary underline underline-offset-4'
 const RELATED_CLASS = 'grid aspect-square w-full place-items-center rounded-lg transition-colors hover:bg-muted'
 

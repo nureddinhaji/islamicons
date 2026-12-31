@@ -4,7 +4,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {SITE_URL} from '../../src/lib/constants.svelte.js'
-import {to_pascal_case} from '../../src/lib/icon-file.js'
+import {to_camel_case} from '../../src/lib/icon-file.js'
 import {read_catalog} from '../icon-catalog.js'
 import {assign_codepoints} from './codepoints.js'
 import {build_font, FONT_FAMILY, PACKAGE_NAME} from './font.js'
@@ -13,7 +13,6 @@ const root = fileURLToPath(new URL('../..', import.meta.url))
 const out = path.resolve(process.argv[2] || path.join(root, 'packages', 'flutter'))
 const codepoints_file = fileURLToPath(new URL('codepoints.json', import.meta.url))
 
-const to_camel_case = name => to_pascal_case(name).replace(/^./, char => char.toLowerCase())
 const dart_string = text => `'${text.replace(/[\\'$]/g, '\\$&')}'`
 
 // The editor hover shows this file on white, so the black currentColor ink stays visible in dark themes.

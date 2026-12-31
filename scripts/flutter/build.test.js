@@ -7,6 +7,7 @@ import path from 'node:path'
 import {after, test} from 'node:test'
 import {fileURLToPath} from 'node:url'
 
+import {USAGE} from '../../src/lib/snippets.svelte.js'
 import {read_catalog} from '../icon-catalog.js'
 import {build_font, FONT_FAMILY} from './font.js'
 import {check_glyphs} from './glyph-check.js'
@@ -71,6 +72,18 @@ test('every constant carries the committed number of its icon', () => {
     assert.equal(entries.length, read_catalog().length)
     for (const [, name, constant] of entries)
         assert.match(dart, new RegExp(`IconData ${constant} = IconData\\(\\s*0x${codepoints[name]},`), name)
+})
+
+test('the site shows the constant the package has, for every icon', () => {
+    const source = readFileSync(path.join(first, 'example/lib/catalog.dart'), 'utf8')
+    const constants = Object.fromEntries(
+        [...source.matchAll(/name: '([^']+)',[^}]*?icon: Islamicons\.(\w+),/g)].map(match => match.slice(1)),
+    )
+    const shown = read_catalog().map(({name, component}) => [
+        name,
+        /Islamicons\.(\w+)/.exec(USAGE.flutter(component))[1],
+    ])
+    assert.deepEqual(Object.fromEntries(shown), constants)
 })
 
 test('the font file names its author, licence and site', () => {

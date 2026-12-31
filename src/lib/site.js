@@ -22,12 +22,12 @@ export const PAGES = {
         ar: {
             title: 'دليل الاستخدام',
             description:
-                'كيف تستعمل مكتبة الأيقونات الإسلامية: النسخ والتنزيل، وحزم Svelte وReact وVue، والتنسيق وإمكانية الوصول، ومعايير الرسم وإضافة أيقونة.',
+                'كيف تستعمل مكتبة الأيقونات الإسلامية: النسخ والتنزيل، وحزم Svelte وReact وVue وFlutter، والتنسيق وإمكانية الوصول، ومعايير الرسم وإضافة أيقونة.',
         },
         en: {
             title: 'Guide',
             description:
-                'How to use Islamicons: copying and downloading, the Svelte, React and Vue packages, styling and accessibility, the drawing standard, and adding an icon.',
+                'How to use Islamicons: copying and downloading, the Svelte, React, Vue and Flutter packages, styling and accessibility, the drawing standard, and adding an icon.',
         },
     },
 }
@@ -43,13 +43,13 @@ export function icon_page_meta(name, category_title, language, about = '', base_
               title: `أيقونة ${name} بصيغة SVG`,
               description:
                   about ||
-                  `${base_title ? `نسخة من أيقونة «${base_title}» (${difference})` : `أيقونة «${name}» من تصنيف ${category_title}`}، مجانية ومفتوحة المصدر: انسخها SVG أو نزّلها PNG، أو استعملها في React وSvelte وVue.`,
+                  `${base_title ? `نسخة من أيقونة «${base_title}» (${difference})` : `أيقونة «${name}» من تصنيف ${category_title}`}، مجانية ومفتوحة المصدر: انسخها SVG أو نزّلها PNG، أو استعملها في React وSvelte وVue وFlutter.`,
           }
         : {
               title: `${name} icon, free SVG`,
               description:
                   about ||
-                  `${base_title ? `A version of the ${base_title} icon (${difference})` : `The ${name} icon from ${category_title}`}, free and open source. Copy the SVG, download a PNG, or use it in React, Svelte and Vue.`,
+                  `${base_title ? `A version of the ${base_title} icon (${difference})` : `The ${name} icon from ${category_title}`}, free and open source. Copy the SVG, download a PNG, or use it in React, Svelte, Vue and Flutter.`,
           }
 }
 

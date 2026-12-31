@@ -440,10 +440,6 @@ msgid "مقارنة سُمك الخط في الأحجام الصغيرة"
 msgstr "Comparing the stroke at small sizes"
 
 #: src/routes/Guide.svelte
-msgid "وإن احتجتها بحجم ١٦ بكسل، في زر صغير أو بجوار نص، فخفّف الخط إلى <0/> كي لا تتلاصق التفاصيل:"
-msgstr "If you need one at 16 pixels, in a small button or beside text, lighten the stroke to <0/> so the details do not run together:"
-
-#: src/routes/Guide.svelte
 msgid "<0>زينة بجوار نص:</0> أضف <1/>، لأن النص يقول المعنى."
 msgstr "<0>Decoration beside text:</0> add <1/>, because the text says the meaning."
 
@@ -815,49 +811,21 @@ msgid "مكوّن Vue 3 لكل أيقونة بالخصائص نفسها، يُك
 msgstr "A Vue 3 component for every icon, with the same props, written in the template like any component."
 
 #: src/routes/Guide.svelte
-msgid "كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact وVue، والتنسيق وإمكانية الوصول، ثم القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة."
-msgstr "Everything you need to put the icons in your project: copying and downloading them, the SVG, Svelte, React and Vue packages, styling and accessibility, then the rules every icon is drawn to and how to add a new one."
-
-#: src/routes/Guide.svelte
-msgid "خمس طرق لتضعها في مشروعك"
-msgstr "Five ways into your project"
-
-#: src/routes/Guide.svelte
 msgid "تُكتب الخصائص في القالب بالشرطة أو بدونها، فـ<0/> و<1/> سواء. واربط القيمة الرقمية بنقطتين، <2/>، ليصل رقم لا نص. أما <3/> فيصل إلى عنصر svg نفسه."
 msgstr "In the template, props work with or without hyphens, so <0/> and <1/> are the same. Bind a numeric value with a colon, <2/>, so a number arrives rather than text. And <3/> reaches the svg element itself."
-
-#: src/routes/Guide.svelte
-msgid "الخصائص نفسها في الحزم الثلاث، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء جديد."
-msgstr "The props are the same in the three packages, with the names familiar from icon libraries, so there is nothing new to learn."
 
 #: src/routes/Guide.svelte
 msgid "لا تغيّر سُمك الخط بـ<0/> من CSS، للسبب المذكور في <1>النسخ والتنزيل</1>. استعمل لوحة التخصيص، أو خاصية <2/> في حزم المكوّنات."
 msgstr "Do not change the stroke with <0/> from CSS, for the reason given in <1>Copy and download</1>. Use the customiser, or the <2/> prop in the component packages."
 
 #: src/routes/Guide.svelte
-msgid "وتحمل كل أيقونة الفئتين <0/> و<1/>، من الحزم الأربع ومن النسخ والتنزيل في الموقع، فتنسّق الأيقونات كلها بقاعدة واحدة، أو أيقونة بعينها باسمها:"
-msgstr "Every icon carries the classes <0/> and <1/>, whether it comes from the four packages or is copied or downloaded from the site, so one rule styles them all, or one icon by its name:"
-
-#: src/routes/Guide.svelte
 msgid "ومكوّنات Svelte وReact وVue تفعل ذلك وحدها: تُخفى الأيقونة عن قارئ الشاشة افتراضياً، فإن أعطيتها <0/> أو <1/> صارت <2/> يقرؤها قارئ الشاشة."
 msgstr "The Svelte, React and Vue components do this on their own: an icon is hidden from screen readers by default, and once you give it an <0/> or a <1/> it becomes <2/>, which screen readers announce."
-
-#: src/routes/Guide.svelte
-msgid "<0>اسم المكوّن</0> في حزم المكوّنات بصيغة PascalCase: <1/>."
-msgstr "<0>A component name</0> in the component packages, in PascalCase: <1/>."
 
 #: src/routes/Guide.svelte
 #: src/routes/Guide.svelte
 msgid "الوكلاء البرمجيون"
 msgstr "Coding agents"
-
-#: src/routes/Guide.svelte
-msgid "<0/>: ملف في كل حزمة من الحزم الأربع، يطابق الإصدار المثبّت في مشروعك."
-msgstr "<0/>: a file in each of the four packages, matching the version installed in your project."
-
-#: src/routes/Guide.svelte
-msgid "<0/>: ملف في الموقع، فيه الفهرس مع طريقة الاستعمال والخصائص."
-msgstr "<0/>: a file on the site, holding the index along with usage and props."
 
 #: src/routes/Guide.svelte
 msgid "إن كنت تبني مشروعك بمساعدة وكيل برمجي، مثل Claude Code، فدلّه على فهرس الأيقونات ليأخذ منه الاسم الصحيح، بدل أن يخمّنه أو يرسم الأيقونة بنفسه. والفهرس نص صغير فيه اسم كل أيقونة وعنواناها العربي والإنجليزي، وتجده في موضعين:"
@@ -866,3 +834,83 @@ msgstr "If you build your project with the help of a coding agent, such as Claud
 #: src/routes/Guide.svelte
 msgid "انسخ هذا المقطع إلى ملف <0/> في مشروعك، أو إلى الملف الذي يقرؤه وكيلك، مثل <1/>:"
 msgstr "Copy this snippet into the <0/> file in your project, or into the file your agent reads, such as <1/>:"
+
+#: src/routes/Guide.svelte
+msgid "ثابت لكل أيقونة تعرضه بـIcon، من خط واحد متغيّر السُمك."
+msgstr "A constant for every icon, shown with Icon, from one font with a variable stroke."
+
+#: src/routes/Guide.svelte
+msgid "العرض والارتفاع بالبكسل المنطقي."
+msgstr "Width and height in logical pixels."
+
+#: src/routes/Guide.svelte
+msgid "لون الخط والأجزاء المصمتة، ويؤخذ من سمة التطبيق إن لم تكتبه."
+msgstr "The colour of the strokes and the solid parts, taken from the app's theme when you leave it out."
+
+#: src/routes/Guide.svelte
+msgid "سُمك الخط، من 200 إلى 800."
+msgstr "The stroke, from 200 to 800."
+
+#: src/routes/Guide.svelte
+msgid "وصف يقرؤه قارئ الشاشة. الأيقونة صامتة بدونه، فاكتبه حين تحمل المعنى وحدها."
+msgstr "A description for screen readers. The icon is silent without it, so write one when it carries the meaning alone."
+
+#: src/routes/Guide.svelte
+msgid "كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact وVue وFlutter، والتنسيق وإمكانية الوصول، ثم القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة."
+msgstr "Everything you need to put the icons in your project: copying and downloading them, the SVG, Svelte, React, Vue and Flutter packages, styling and accessibility, then the rules every icon is drawn to and how to add a new one."
+
+#: src/routes/Guide.svelte
+msgid "ست طرق لتضعها في مشروعك"
+msgstr "Six ways into your project"
+
+#: src/routes/Guide.svelte
+msgid "كل أيقونة ثابت في الصنف <0/> يحمل اسمها بصيغة camelCase، فـ<1/> تصير <2/>، وتعرضه بـ<3/> كأي أيقونة في Flutter. ولا يدخل في نسخة الإصدار إلا ما تستعمله منها."
+msgstr "Every icon is a constant of the class <0/>, named after it in camelCase: <1/> becomes <2/>, shown with <3/> like any icon in Flutter. Only the icons you use reach your release build."
+
+#: src/routes/Guide.svelte
+msgid "الحزمة منشورة على <0/>، وتعمل على Flutter 3.10 وما بعده."
+msgstr "The package is published on <0/> and works on Flutter 3.10 and later."
+
+#: src/routes/Guide.svelte
+msgid "السُمك في Flutter هو <0/>، ويقابل <1/> في حزم الويب هكذا:"
+msgstr "The stroke in Flutter is <0/>. It matches <1/> in the web packages like this:"
+
+#: src/routes/Guide.svelte
+msgid "ولا مقابل في Flutter لـ<0/> ولا لفئات CSS: السُمك يكبر ويصغر مع حجم الأيقونة. ولتضبط أيقونات جزء كامل من تطبيقك مرة واحدة، لُفّه بـ<1/>."
+msgstr "Nothing in Flutter matches <0/> or CSS classes: the stroke grows and shrinks with the icon's size. To set the icons of a whole part of your app at once, wrap it in <1/>."
+
+#: src/routes/Guide.svelte
+msgid "الخصائص نفسها في حزم Svelte وReact وVue، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء جديد."
+msgstr "The props are the same in the Svelte, React and Vue packages, with the names familiar from icon libraries, so there is nothing new to learn."
+
+#: src/routes/Guide.svelte
+msgid "<0/>: ملف في كل حزمة من حزم npm الأربع، يطابق الإصدار المثبّت في مشروعك."
+msgstr "<0/>: a file in each of the four npm packages, matching the version installed in your project."
+
+#: src/routes/Guide.svelte
+msgid "<0/>: ملف في الموقع، فيه الفهرس مع طريقة الاستعمال والخصائص. وهو مرجع مشاريع Flutter، لأن حزمتها لا تحمل الفهرس."
+msgstr "<0/>: a file on the site, with the index, usage and props. Flutter projects use this one, because their package does not carry the index."
+
+#: src/routes/Guide.svelte
+msgid "وتحمل كل أيقونة الفئتين <0/> و<1/>، من حزم npm الأربع ومن النسخ والتنزيل في الموقع، فتنسّق الأيقونات كلها بقاعدة واحدة، أو أيقونة بعينها باسمها:"
+msgstr "Every icon carries the classes <0/> and <1/>, whether it comes from the four npm packages or is copied or downloaded from the site, so one rule styles them all, or one icon by its name:"
+
+#: src/routes/Guide.svelte
+msgid "وإن احتجتها بحجم ١٦ بكسل، في زر صغير أو بجوار نص، فخفّف الخط إلى <0/>، وهو <1/> في Flutter، كي لا تتلاصق التفاصيل:"
+msgstr "If you need them at 16 pixels, in a small button or beside text, lighten the stroke to <0/>, which is <1/> in Flutter, so the details do not run together:"
+
+#: src/routes/Guide.svelte
+msgid "وفي Flutter الأيقونة صامتة كذلك، فإن حملت المعنى وحدها فأعطها <0/>."
+msgstr "In Flutter too the icon is silent, so when it carries the meaning alone, give it a <0/>."
+
+#: src/routes/Guide.svelte
+msgid "<0>اسم المكوّن</0> في حزم المكوّنات بصيغة PascalCase: <1/>، وفي Flutter بصيغة camelCase: <2/>."
+msgstr "<0>A component name</0> in the component packages, in PascalCase: <1/>, and in Flutter in camelCase: <2/>."
+
+#: src/components/icons/IconDetails.svelte
+msgid "أثقل خط في حزمة Flutter يقابل السُمك <0/>، وهو <1/>."
+msgstr "The heaviest stroke in the Flutter package matches <0/>, which is <1/>."
+
+#: src/routes/Guide.svelte
+msgid "هذا القسم لصفحات الويب. أما في Flutter فتنسّق الأيقونة بـ<0>خصائص Icon</0>."
+msgstr "This section is for web pages. In Flutter, style the icon with <0>the arguments of Icon</0>."

@@ -2,8 +2,8 @@
     <header class="flex max-w-3xl flex-col gap-3">
         <h1 class="text-4xl">دليل الاستخدام</h1>
         <p class="text-lg text-muted-foreground">
-            كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact وVue، والتنسيق وإمكانية
-            الوصول، ثم القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة.
+            كل ما تحتاجه لتضع الأيقونات في مشروعك: نسخها وتنزيلها، وحزم SVG وSvelte وReact وVue وFlutter، والتنسيق
+            وإمكانية الوصول، ثم القواعد التي تُرسم بها كل أيقونة وطريقة إضافة أيقونة جديدة.
         </p>
     </header>
 
@@ -41,7 +41,7 @@
                         </li>
                     {/each}
                 </ul>
-                <h3 class="text-lg">خمس طرق لتضعها في مشروعك</h3>
+                <h3 class="text-lg">ست طرق لتضعها في مشروعك</h3>
                 <ul class="flex flex-col gap-2">
                     {#each WAYS as way (way.id)}
                         <li>
@@ -151,36 +151,64 @@
                 </section>
             {/each}
 
-            <section id="props" class="flex flex-col gap-5">
-                <h2 class="text-2xl">الخصائص</h2>
-                <p>الخصائص نفسها في الحزم الثلاث، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء جديد.</p>
+            <section id={FLUTTER_PACKAGE.id} class="flex flex-col gap-5">
+                <h2 class="text-2xl">{FLUTTER_PACKAGE.label}</h2>
+                <p>
+                    كل أيقونة ثابت في الصنف <code dir="ltr" class="font-mono">Islamicons</code> يحمل اسمها بصيغة
+                    camelCase، فـ<code dir="ltr" class="font-mono">prayer-beads</code> تصير
+                    <code dir="ltr" class="font-mono">prayerBeads</code>، وتعرضه بـ<code dir="ltr" class="font-mono"
+                        >Icon</code
+                    > كأي أيقونة في Flutter. ولا يدخل في نسخة الإصدار إلا ما تستعمله منها.
+                </p>
+                <CodeBlock code={flutter_install_command} caption="terminal" />
+                <p>
+                    الحزمة منشورة على <a
+                        href={PUB_URL}
+                        target="_blank"
+                        rel="noopener"
+                        class="text-primary underline underline-offset-4">pub.dev</a
+                    >، وتعمل على Flutter 3.10 وما بعده.
+                </p>
+                <CodeBlock code={flutter_example} caption={FLUTTER_PACKAGE.file} />
+                {@render props_table(FLUTTER_PROPS)}
+                <p>
+                    السُمك في Flutter هو <code dir="ltr" class="font-mono">weight</code>، ويقابل
+                    <code dir="ltr" class="font-mono">strokeWidth</code> في حزم الويب هكذا:
+                </p>
                 <div class="overflow-x-auto rounded-xl bg-card">
-                    <table class="w-full text-start text-sm">
-                        <thead class="text-muted-foreground">
-                            <tr class="border-b">
-                                <th scope="col" class="px-4 py-3 text-start font-medium">الخاصية</th>
-                                <th scope="col" class="px-4 py-3 text-start font-medium">الافتراضي</th>
-                                <th scope="col" class="px-4 py-3 text-start font-medium">الوصف</th>
-                            </tr>
-                        </thead>
+                    <table dir="ltr" class="w-full text-center font-mono text-sm">
                         <tbody class="divide-y">
-                            {#each PROPS as prop (prop.name)}
-                                <tr>
-                                    <th
-                                        scope="row"
-                                        class="px-4 py-3 text-start font-mono font-medium whitespace-nowrap"
-                                    >
-                                        <span dir="ltr">{prop.name}</span>
-                                    </th>
-                                    <td class="px-4 py-3 text-start font-mono whitespace-nowrap text-muted-foreground">
-                                        <span dir="ltr">{prop.default}</span>
-                                    </td>
-                                    <td class="min-w-56 px-4 py-3">{prop.text}</td>
-                                </tr>
-                            {/each}
+                            <tr>
+                                <th scope="row" class="px-4 py-3 text-start font-medium">strokeWidth</th>
+                                {#each FLUTTER_STROKES as stroke (stroke)}
+                                    <td class="px-2 py-3">{stroke}</td>
+                                {/each}
+                            </tr>
+                            <tr>
+                                <th scope="row" class="px-4 py-3 text-start font-medium">weight</th>
+                                {#each FLUTTER_STROKES as stroke (stroke)}
+                                    <td class="px-2 py-3">{flutter_weight(stroke)}</td>
+                                {/each}
+                            </tr>
                         </tbody>
                     </table>
                 </div>
+                <p>
+                    ولا مقابل في Flutter لـ<code dir="ltr" class="font-mono">absoluteStrokeWidth</code> ولا لفئات CSS:
+                    السُمك يكبر ويصغر مع حجم الأيقونة. ولتضبط أيقونات جزء كامل من تطبيقك مرة واحدة، لُفّه بـ<code
+                        dir="ltr"
+                        class="font-mono">IconTheme.merge</code
+                    >.
+                </p>
+            </section>
+
+            <section id="props" class="flex flex-col gap-5">
+                <h2 class="text-2xl">الخصائص</h2>
+                <p>
+                    الخصائص نفسها في حزم Svelte وReact وVue، وبالأسماء المألوفة في مكتبات الأيقونات، فلا تحتاج إلى تعلّم شيء
+                    جديد.
+                </p>
+                {@render props_table(PROPS)}
             </section>
 
             <section id="agents" class="flex flex-col gap-5">
@@ -192,8 +220,8 @@
                 </p>
                 <ul class="flex flex-col gap-2">
                     <li>
-                        <code dir="ltr" class="font-mono">{ICON_INDEX_FILE}</code>: ملف في كل حزمة من الحزم الأربع، يطابق
-                        الإصدار المثبّت في مشروعك.
+                        <code dir="ltr" class="font-mono">{ICON_INDEX_FILE}</code>: ملف في كل حزمة من حزم npm الأربع،
+                        يطابق الإصدار المثبّت في مشروعك.
                     </li>
                     <li>
                         <!-- target="_top" so navgo leaves the file to the browser: it is not a route. -->
@@ -202,7 +230,8 @@
                             target="_top"
                             dir="ltr"
                             class="font-mono text-primary underline underline-offset-4">llms.txt</a
-                        >: ملف في الموقع، فيه الفهرس مع طريقة الاستعمال والخصائص.
+                        >: ملف في الموقع، فيه الفهرس مع طريقة الاستعمال والخصائص. وهو مرجع مشاريع Flutter، لأن حزمتها لا
+                        تحمل الفهرس.
                     </li>
                 </ul>
                 <p>
@@ -214,6 +243,12 @@
 
             <section id="styling" class="flex flex-col gap-5">
                 <h2 class="text-2xl">التنسيق</h2>
+                <p>
+                    هذا القسم لصفحات الويب. أما في Flutter فتنسّق الأيقونة بـ<a
+                        href="#{FLUTTER_PACKAGE.id}"
+                        class="text-primary underline underline-offset-4">خصائص Icon</a
+                    >.
+                </p>
                 <p>الأيقونة عنصر <code dir="ltr" class="font-mono">svg</code> عادي، فتنسّقها كما تنسّق أي عنصر:</p>
                 <ul class="flex flex-col gap-2">
                     <li>
@@ -230,8 +265,8 @@
                 <CodeBlock code={tailwind_styling_example} caption="Tailwind" />
                 <p>
                     وتحمل كل أيقونة الفئتين <code dir="ltr" class="font-mono">islamicon</code>
-                    و<code dir="ltr" class="font-mono">islamicon-&lt;name&gt;</code>، من الحزم الأربع ومن النسخ والتنزيل
-                    في الموقع، فتنسّق الأيقونات كلها بقاعدة واحدة، أو أيقونة بعينها باسمها:
+                    و<code dir="ltr" class="font-mono">islamicon-&lt;name&gt;</code>، من حزم npm الأربع ومن النسخ
+                    والتنزيل في الموقع، فتنسّق الأيقونات كلها بقاعدة واحدة، أو أيقونة بعينها باسمها:
                 </p>
                 <CodeBlock code={islamicon_class_example} caption="CSS" />
                 <h3 class="text-lg">ما يجب تجنّبه</h3>
@@ -265,7 +300,10 @@
                 </ul>
                 <p>
                     وإن احتجتها بحجم ١٦ بكسل، في زر صغير أو بجوار نص، فخفّف الخط إلى
-                    <code dir="ltr" class="font-mono">1.4</code> كي لا تتلاصق التفاصيل:
+                    <code dir="ltr" class="font-mono">1.4</code>، وهو
+                    <code dir="ltr" class="font-mono">weight: {flutter_weight(
+                        1.4,
+                    )}</code> في Flutter، كي لا تتلاصق التفاصيل:
                 </p>
                 <ul class="flex flex-wrap items-end gap-x-8 gap-y-6" aria-label="مقارنة سُمك الخط في الأحجام الصغيرة">
                     {#each SMALL_DEMO as demo (`${demo.size}-${demo.stroke_width}`)}
@@ -306,6 +344,10 @@
                     <code dir="ltr" class="font-mono">aria-label</code> أو
                     <code dir="ltr" class="font-mono">title</code>
                     صارت <code dir="ltr" class="font-mono">role="img"</code> يقرؤها قارئ الشاشة.
+                </p>
+                <p>
+                    وفي Flutter الأيقونة صامتة كذلك، فإن حملت المعنى وحدها فأعطها
+                    <code dir="ltr" class="font-mono">semanticLabel</code>.
                 </p>
                 <p>ولا تجعل اللون وحده يحمل المعنى: إن دلّ لون الأيقونة على حالة، فاذكر الحالة بنص أيضاً.</p>
             </section>
@@ -367,7 +409,8 @@
                     </li>
                     <li>
                         <span class="font-semibold">اسم المكوّن</span> في حزم المكوّنات بصيغة PascalCase:
-                        <code dir="ltr" class="font-mono">PrayerMatRolled</code>.
+                        <code dir="ltr" class="font-mono">PrayerMatRolled</code>، وفي Flutter بصيغة camelCase:
+                        <code dir="ltr" class="font-mono">prayerMatRolled</code>.
                     </li>
                     <li><span class="font-semibold">عنوان عربي</span> يظهر في الموقع: سجادة صلاة (ملفوفة).</li>
                     <li>
@@ -469,11 +512,38 @@
     </div>
 {/snippet}
 
+{#snippet props_table(rows)}
+    <div class="overflow-x-auto rounded-xl bg-card">
+        <table class="w-full text-start text-sm">
+            <thead class="text-muted-foreground">
+                <tr class="border-b">
+                    <th scope="col" class="px-4 py-3 text-start font-medium">الخاصية</th>
+                    <th scope="col" class="px-4 py-3 text-start font-medium">الافتراضي</th>
+                    <th scope="col" class="px-4 py-3 text-start font-medium">الوصف</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                {#each rows as prop (prop.name)}
+                    <tr>
+                        <th scope="row" class="px-4 py-3 text-start font-mono font-medium whitespace-nowrap">
+                            <span dir="ltr">{prop.name}</span>
+                        </th>
+                        <td class="px-4 py-3 text-start font-mono whitespace-nowrap text-muted-foreground">
+                            <span dir="ltr">{prop.default}</span>
+                        </td>
+                        <td class="min-w-56 px-4 py-3">{prop.text}</td>
+                    </tr>
+                {/each}
+            </tbody>
+        </table>
+    </div>
+{/snippet}
+
 <script>
 import CodeBlock from '~/components/CodeBlock.svelte'
 import InstallCommand from '~/components/InstallCommand.svelte'
 import IslamIcon from '~/components/IslamIcon.svelte'
-import {ICON_INDEX_FILE, PACKAGES, SITE_URL, SVG_PACKAGE} from '~/lib/constants.svelte.js'
+import {FLUTTER_PACKAGE, ICON_INDEX_FILE, PACKAGES, PUB_URL, SITE_URL, SVG_PACKAGE} from '~/lib/constants.svelte.js'
 import {count_icons} from '~/lib/format.js'
 import {DEFAULT_STROKE_WIDTH} from '~/lib/frame.js'
 import {icon_named, icons} from '~/lib/icons.js'
@@ -482,6 +552,9 @@ import {
     agents_md_example,
     check_command,
     deep_import_example,
+    flutter_example,
+    flutter_install_command,
+    flutter_weight,
     get_a11y_example,
     get_css_styling_example,
     get_html_example,
@@ -505,7 +578,7 @@ const CONTENTS = [
         title: 'الحزم',
         items: [
             {id: 'svg-package', title: 'ملفات SVG'},
-            ...PACKAGES.map(pkg => ({id: pkg.id, title: pkg.label})),
+            ...[...PACKAGES, FLUTTER_PACKAGE].map(pkg => ({id: pkg.id, title: pkg.label})),
             {id: 'props', title: 'الخصائص'},
             {id: 'agents', title: 'الوكلاء البرمجيون'},
         ],
@@ -551,6 +624,7 @@ const WAYS = [
         text: 'مكوّن لكل أيقونة بالخصائص نفسها، لـReact 18 و19، ويعمل في Server Components أيضاً.',
     },
     {id: 'vue', title: 'Vue', text: 'مكوّن Vue 3 لكل أيقونة بالخصائص نفسها، يُكتب في القالب كأي مكوّن.'},
+    {id: 'flutter', title: 'Flutter', text: 'ثابت لكل أيقونة تعرضه بـIcon، من خط واحد متغيّر السُمك.'},
 ]
 
 const PROPS = [
@@ -573,6 +647,19 @@ const PROPS = [
         text: 'بقية الخصائص تمرّ إلى عنصر svg كما هي، مثل aria-label وrole وdata-*.',
     },
 ]
+
+const FLUTTER_PROPS = [
+    {name: 'size', default: '24', text: 'العرض والارتفاع بالبكسل المنطقي.'},
+    {name: 'color', default: 'IconTheme', text: 'لون الخط والأجزاء المصمتة، ويؤخذ من سمة التطبيق إن لم تكتبه.'},
+    {name: 'weight', default: '400', text: 'سُمك الخط، من 200 إلى 800.'},
+    {
+        name: 'semanticLabel',
+        default: '—',
+        text: 'وصف يقرؤه قارئ الشاشة. الأيقونة صامتة بدونه، فاكتبه حين تحمل المعنى وحدها.',
+    },
+]
+
+const FLUTTER_STROKES = [1, 1.25, 1.5, 2, 2.5]
 
 const RULES = [
     {title: 'الجذر', text: 'خصائص عنصر svg هي الخصائص القياسية بالضبط، كما في القالب أدناه.'},

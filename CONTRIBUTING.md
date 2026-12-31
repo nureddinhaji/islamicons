@@ -113,7 +113,8 @@ scale = 1.1 − strokeWidth / 20        (1.025 at 1.5; art within 2–22, so 12 
   و`scripts/check-icons.js`: المعايير في صورة فحص.
 - `src/`: الموقع (Svelte 5 وnavgo وTailwind 4 وbits-ui). ويحمّل `src/lib/icons.js` مجلد `icons/` عند البناء.
 - `packages/`: الحزم المنشورة على npm، `svg` و`svelte` و`react` و`vue`. يكتب `scripts/build-packages.js` أيقوناتها من `icons/`،
-  ولا يُكتب يدوياً إلا المكوّن المشترك وأنواعه وملف `readme.md` واختباراتها.
+  ولا يُكتب يدوياً إلا المكوّن المشترك وأنواعه وملف `readme.md` واختباراتها. ومعها `packages/flutter`، حزمة `islamicons` المنشورة على pub.dev،
+  ويكتب `scripts/flutter/build.js` خطها وثوابتها من `icons/`.
 
 ### التطوير
 
@@ -270,6 +271,8 @@ components repeat the formula above in one line for a changed stroke, and a test
 - `src/` — the site (Svelte 5, navgo, Tailwind 4, bits-ui). `src/lib/icons.js` loads `icons/` at build time.
 - `packages/` — the packages published on npm: `svg`, `svelte`, `react` and `vue`. `scripts/build-packages.js` writes their
   icons from `icons/`; only the shared component, its types, the `readme.md` and the tests are written by hand.
+  Beside them, `packages/flutter` is the `islamicons` package published on pub.dev; `scripts/flutter/build.js` writes
+  its font and constants from `icons/`.
 
 ### Development
 
